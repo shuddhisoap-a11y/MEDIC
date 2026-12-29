@@ -4,227 +4,134 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEDIC | Kitchen Knowledge</title>
+<title>MEDIC | Kitchen Knowledge, Healthier Choices</title>
 
 <style>
-:root {
-  --bg: #000000;
-  --card: #151515;
-  --text: #ffffff;
-  --muted: #bbbbbb;
-  --soft: #222222;
-  --border: #383838;
-  --button: #333333;
+:root{
+  --bg:#080808;
+  --card:#171717;
+  --text:#ffffff;
+  --muted:#bcbcbc;
+  --accent:#56d99a;
+  --border:#303030;
 }
-
-* {
-  box-sizing: border-box;
-  scroll-behavior: smooth;
+body.light{
+  --bg:#f4f5f4;
+  --card:#ffffff;
+  --text:#171717;
+  --muted:#626262;
+  --accent:#16834c;
+  --border:#dddddd;
 }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: .3s;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  transition:.2s;
 }
-
-body.light {
-  --bg: #f2f2f2;
-  --card: #ffffff;
-  --text: #111111;
-  --muted: #555555;
-  --soft: #e5e5e5;
-  --border: #cccccc;
-  --button: #333333;
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:14px 5%;
+  background:var(--bg);
+  border-bottom:1px solid var(--border);
 }
-
-header {
-  background: #000000;
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-  border-bottom: 1px solid #444;
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand h1{letter-spacing:4px;margin:0}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,input{
+  background:var(--card);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px 14px;
+  font-size:14px;
 }
-
-header h1 {
-  font-size: 45px;
-  letter-spacing: 7px;
-  margin: 0;
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+.hero{
+  text-align:center;
+  padding:65px 20px 45px;
 }
-
-header p {
-  color: #cccccc;
-  margin: 8px;
+.hero h2{font-size:clamp(30px,5vw,48px);margin:0 0 15px}
+.hero p{color:var(--muted);line-height:1.7;max-width:650px;margin:auto}
+.accent{color:var(--accent)}
+.container{width:min(1100px,92%);margin:auto}
+.toolbar{display:flex;gap:10px;margin:25px 0;flex-wrap:wrap}
+.toolbar input{flex:1;min-width:200px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin:25px 0 55px;
 }
-
-nav {
-  background: #111111;
-  padding: 14px 8px;
-  text-align: center;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  border-bottom: 1px solid #333;
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
-  display: inline-block;
-  margin: 6px 9px;
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  display:block;
+  background:#292929;
 }
-
-nav a:hover {
-  color: #aaaaaa;
+.card-content{padding:16px}
+.card h3{margin:8px 0}
+.card p{color:var(--muted);font-size:14px;line-height:1.6}
+.tag{color:var(--accent);font-size:11px;letter-spacing:1px}
+.card-actions{display:flex;justify-content:space-between;align-items:center}
+.page{display:none;padding:35px 0 60px}
+.page.active{display:block}
+.back{margin-bottom:20px}
+.detail-content{max-width:850px;margin:auto}
+.detail-img{
+  width:100%;
+  max-height:390px;
+  object-fit:cover;
+  border-radius:15px;
+  background:#292929;
 }
-
-.controls {
-  text-align: center;
-  padding: 14px;
-  background: var(--bg);
+.detail-content h2{font-size:34px}
+.detail-content h3{color:var(--accent);margin-top:28px}
+.detail-content p{
+  color:var(--muted);
+  line-height:1.8;
 }
-
-button {
-  background: var(--button);
-  color: white;
-  border: 1px solid #666;
-  padding: 10px 14px;
-  border-radius: 8px;
-  cursor: pointer;
-  margin: 4px;
-  font-weight: bold;
+.info{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  margin-top:22px;
 }
-
-button:hover {
-  background: #555;
+footer{
+  border-top:1px solid var(--border);
+  text-align:center;
+  padding:30px 15px;
+  color:var(--muted);
+  line-height:1.9;
 }
-
-.container {
-  max-width: 1150px;
-  margin: auto;
-  padding: 18px;
-}
-
-.hero {
-  background: #151515;
-  border: 1px solid #383838;
-  border-radius: 16px;
-  padding: 35px 20px;
-  text-align: center;
-  margin: 15px 0 30px;
-}
-
-.hero h2 {
-  font-size: 30px;
-}
-
-.hero p {
-  color: #cccccc;
-  line-height: 1.6;
-}
-
-.section-title {
-  text-align: center;
-  margin: 45px 0 20px;
-}
-
-.section-title p {
-  color: var(--muted);
-}
-
-.search {
-  width: 100%;
-  max-width: 550px;
-  display: block;
-  margin: 20px auto;
-  padding: 14px;
-  border-radius: 9px;
-  border: 1px solid #555;
-  background: var(--card);
-  color: var(--text);
-  font-size: 16px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  overflow: hidden;
-  padding-bottom: 15px;
-  transition: .2s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-}
-
-.card img {
-  display: block;
-  width: 100%;
-  height: 175px;
-  object-fit: cover;
-  background: #222;
-}
-
-.card h3 {
-  padding: 0 15px;
-  margin-top: 16px;
-}
-
-.card p {
-  padding: 0 15px;
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: 14px;
-}
-
-.card button {
-  margin-left: 15px;
-}
-
-.notice {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 5px solid white;
-  padding: 17px;
-  border-radius: 9px;
-  line-height: 1.7;
-  margin: 20px 0;
-}
-
-footer {
-  background: #111;
-  color: #ccc;
-  text-align: center;
-  padding: 30px 15px;
-  margin-top: 50px;
-  line-height: 1.8;
-  border-top: 1px solid #444;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.small {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-@media(max-width:500px) {
-  header h1 { font-size: 35px; }
-  nav a { margin: 5px; font-size: 12px; }
-  .container { padding: 12px; }
+.empty{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:650px){
+  header{flex-direction:column;align-items:flex-start}
+  nav{width:100%}
+  nav button{flex:1}
+  .hero{padding-top:45px}
 }
 </style>
 </head>
@@ -232,411 +139,413 @@ footer {
 <body>
 
 <header>
-  <h1>MEDIC</h1>
-  <p>Kitchen Knowledge, Healthier Choices.</p>
-  <p>Explore ingredients • Learn first aid • Understand health</p>
+  <div class="brand">
+    <img src="logo.png" alt="MEDIC logo"
+         onerror="this.style.display='none'">
+    <h1>MEDIC</h1>
+  </div>
+
+  <nav>
+    <button onclick="showHome()" id="homeBtn">Home</button>
+    <button onclick="showFavourites()" id="favBtn">♡ Favourites</button>
+    <button onclick="showAbout()" id="aboutBtn">ⓘ About</button>
+    <button onclick="toggleLanguage()" id="langBtn">ગુજરાતી</button>
+    <button onclick="toggleTheme()" id="themeBtn">☀ Light</button>
+  </nav>
 </header>
 
-<nav>
-  <a href="#home">HOME</a>
-  <a href="#symptoms">SYMPTOMS</a>
-  <a href="#ingredients">INGREDIENTS</a>
-  <a href="#firstaid">FIRST AID</a>
-  <a href="#favourites">FAVOURITES</a>
-  <a href="#about">ABOUT</a>
-</nav>
+<main>
 
-<div class="controls">
-  <button onclick="setLanguage('en')">English</button>
-  <button onclick="setLanguage('gu')">ગુજરાતી</button>
-  <button onclick="toggleTheme()">☀️ / 🌙 Theme</button>
-</div>
+<section id="homePage" class="page active">
+  <div class="hero">
+    <h2 id="heroTitle">Kitchen Knowledge, <span class="accent">Healthier Choices.</span></h2>
+    <p id="heroText">
+      Explore everyday kitchen ingredients, their traditional uses
+      and basic health awareness.
+    </p>
+  </div>
 
-<main class="container">
+  <div class="container">
+    <h2 id="libraryTitle">Ingredient Library</h2>
+    <p id="libraryText">Select an ingredient to learn more about it.</p>
 
-<!-- HOME -->
-<section class="hero" id="home">
-  <h2 data-en="Welcome to MEDIC!" data-gu="MEDIC માં આપનું સ્વાગત છે!">Welcome to MEDIC!</h2>
-  <p data-en="Your educational guide to kitchen ingredients, common health symptoms and basic first aid."
-     data-gu="રસોડાની વસ્તુઓ, સામાન્ય સ્વાસ્થ્ય લક્ષણો અને પ્રાથમિક સારવાર માટેની શૈક્ષણિક માર્ગદર્શિકા.">
-     Your educational guide to kitchen ingredients, common health symptoms and basic first aid.
-  </p>
-  <p><b>LEARN • EXPLORE • STAY SAFE</b></p>
+    <div class="toolbar">
+      <input id="searchInput" placeholder="Search ingredients..."
+             oninput="renderIngredients()">
+      <button onclick="showFavourites()" id="savedBtn">♡ Saved</button>
+    </div>
+
+    <div id="ingredientGrid" class="grid"></div>
+  </div>
 </section>
 
-<!-- SYMPTOMS -->
-<section id="symptoms">
-
-<div class="section-title">
-  <h2 data-en="🔎 Symptom Search" data-gu="🔎 લક્ષણો શોધો">🔎 Symptom Search</h2>
-  <p data-en="Search and learn about common health symptoms."
-     data-gu="સામાન્ય સ્વાસ્થ્ય લક્ષણો વિશે શોધો અને જાણો.">
-     Search and learn about common health symptoms.
-  </p>
-</div>
-
-<input class="search" id="symptomSearch"
-placeholder="Search symptoms..."
-oninput="filterCards('symptomSearch','symptomCards')">
-
-<div class="grid" id="symptomCards">
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=600" alt="Person resting">
-<h3 data-en="Headache" data-gu="માથાનો દુખાવો">Headache</h3>
-<p data-en="Headaches can have many causes, including tiredness, dehydration or illness. Rest and drink water. Seek medical help for a sudden severe headache."
-data-gu="માથાના દુખાવાનાં અનેક કારણો હોઈ શકે છે. આરામ કરો અને પાણી પીવો. અચાનક ખૂબ તીવ્ર દુખાવો થાય તો તબીબી મદદ લો.">
-Headaches can have many causes, including tiredness, dehydration or illness. Rest and drink water. Seek medical help for a sudden severe headache.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1584362917165-526a968579e8?w=600" alt="Thermometer">
-<h3 data-en="Fever" data-gu="તાવ">Fever</h3>
-<p data-en="Fever can occur when the body responds to an infection. Rest, drink fluids and tell an adult. Seek medical advice if it persists or is concerning."
-data-gu="ચેપ સામે શરીરની પ્રતિક્રિયાથી તાવ આવી શકે છે. આરામ કરો, પ્રવાહી પીવો અને મોટા વ્યક્તિને જણાવો.">
-Fever can occur when the body responds to an infection. Rest, drink fluids and tell an adult. Seek medical advice if it persists or is concerning.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?w=600" alt="Cold and cough care">
-<h3 data-en="Cough and Cold" data-gu="ઉધરસ અને શરદી">Cough and Cold</h3>
-<p data-en="Coughs and colds are often caused by viruses. Rest and drink fluids. Get medical help for breathing difficulty or worsening symptoms."
-data-gu="ઉધરસ અને શરદી ઘણીવાર વાયરસથી થાય છે. આરામ કરો અને પ્રવાહી પીવો. શ્વાસ લેવામાં તકલીફ થાય તો તબીબી મદદ લો.">
-Coughs and colds are often caused by viruses. Rest and drink fluids. Get medical help for breathing difficulty or worsening symptoms.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=600" alt="Healthcare">
-<h3 data-en="Stomach Ache" data-gu="પેટમાં દુખાવો">Stomach Ache</h3>
-<p data-en="Stomach pain can have many causes. Rest and tell an adult. Severe or persistent pain needs medical attention."
-data-gu="પેટમાં દુખાવાનાં અનેક કારણો હોઈ શકે છે. આરામ કરો અને મોટા વ્યક્તિને જણાવો. ગંભીર દુખાવામાં તબીબી મદદ લો.">
-Stomach pain can have many causes. Rest and tell an adult. Severe or persistent pain needs medical attention.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600" alt="Healthcare professional">
-<h3 data-en="Sore Throat" data-gu="ગળામાં દુખાવો">Sore Throat</h3>
-<p data-en="A sore throat may occur with infections or irritation. Drink fluids and rest. Seek medical advice if severe or persistent."
-data-gu="ચેપ અથવા બળતરાથી ગળામાં દુખાવો થઈ શકે છે. પ્રવાહી પીવો અને આરામ કરો.">
-A sore throat may occur with infections or irritation. Drink fluids and rest. Seek medical advice if severe or persistent.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=600" alt="Rest and care">
-<h3 data-en="Dizziness" data-gu="ચક્કર આવવા">Dizziness</h3>
-<p data-en="Sit or lie down somewhere safe and tell an adult. Seek urgent help if dizziness occurs with fainting, chest pain or difficulty speaking."
-data-gu="સુરક્ષિત જગ્યાએ બેસો અથવા સૂઈ જાઓ અને મોટા વ્યક્તિને જણાવો. ગંભીર લક્ષણો હોય તો તાત્કાલિક મદદ લો.">
-Sit or lie down somewhere safe and tell an adult. Seek urgent help if dizziness occurs with fainting, chest pain or difficulty speaking.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-</div>
+<section id="detailPage" class="page">
+  <div class="container">
+    <button class="back" onclick="showHome()" id="detailBack">← Back</button>
+    <div id="detailContent" class="detail-content"></div>
+  </div>
 </section>
 
-<!-- INGREDIENTS -->
-<section id="ingredients">
-
-<div class="section-title">
-<h2 data-en="🥗 Kitchen Ingredient Library" data-gu="🥗 રસોડાની વસ્તુઓ">🥗 Kitchen Ingredient Library</h2>
-<p data-en="Explore common ingredients and their traditional uses."
-data-gu="સામાન્ય રસોડાની વસ્તુઓ અને તેમના પરંપરાગત ઉપયોગો જાણો.">
-Explore common ingredients and their traditional uses.
-</p>
-</div>
-
-<input class="search" id="ingredientSearch"
-placeholder="Search ingredients..."
-oninput="filterCards('ingredientSearch','ingredientCards')">
-
-<div class="grid" id="ingredientCards">
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1615485500704-8e990f9900f5?w=600" alt="Turmeric">
-<h3 data-en="Turmeric" data-gu="હળદર">Turmeric</h3>
-<p data-en="Contains curcumin and is commonly used as a spice. It is not a proven treatment for burns or infections."
-data-gu="હળદરમાં કર્ક્યુમિન હોય છે અને તેનો ઉપયોગ મસાલા તરીકે થાય છે. તે દાઝવા કે ચેપની સાબિત સારવાર નથી.">
-Contains curcumin and is commonly used as a spice. It is not a proven treatment for burns or infections.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=600" alt="Honey">
-<h3 data-en="Honey" data-gu="મધ">Honey</h3>
-<p data-en="Honey is used as food and may soothe coughs for people over one year old. Never give honey to babies under one year."
-data-gu="મધ ખાદ્ય પદાર્થ છે અને એક વર્ષથી મોટા લોકોમાં ઉધરસમાં રાહત આપી શકે છે. એક વર્ષથી નાના બાળકને મધ ન આપો.">
-Honey is used as food and may soothe coughs for people over one year old. Never give honey to babies under one year.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600" alt="Ginger">
-<h3 data-en="Ginger" data-gu="આદુ">Ginger</h3>
-<p data-en="Ginger is a common cooking ingredient traditionally used in foods and drinks. It does not replace medical treatment."
-data-gu="આદુ રસોઈમાં વપરાતી સામાન્ય વસ્તુ છે. તેનો ઉપયોગ ખોરાક અને પીણાંમાં થાય છે. તે સારવારનો વિકલ્પ નથી.">
-Ginger is a common cooking ingredient traditionally used in foods and drinks. It does not replace medical treatment.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=600" alt="Garlic">
-<h3 data-en="Garlic" data-gu="લસણ">Garlic</h3>
-<p data-en="Garlic is used in cooking and contains naturally occurring plant compounds. Eating garlic is not a substitute for medicine."
-data-gu="લસણનો ઉપયોગ રસોઈમાં થાય છે. તે દવાનો વિકલ્પ નથી.">
-Garlic is used in cooking and contains naturally occurring plant compounds. Eating garlic is not a substitute for medicine.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600" alt="Black pepper">
-<h3 data-en="Black Pepper" data-gu="કાળા મરી">Black Pepper</h3>
-<p data-en="Black pepper is a common spice that adds flavour to food. Use it as food, not as a treatment for illness."
-data-gu="કાળા મરી ખોરાકમાં સ્વાદ ઉમેરતો મસાલો છે. તેનો ઉપયોગ ખોરાકમાં કરો, સારવાર તરીકે નહીં.">
-Black pepper is a common spice that adds flavour to food. Use it as food, not as a treatment for illness.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?w=600" alt="Lemon">
-<h3 data-en="Lemon" data-gu="લીંબુ">Lemon</h3>
-<p data-en="Lemons contain vitamin C and are used in food and drinks. Lemon juice should not be applied to wounds or burns."
-data-gu="લીંબુમાં વિટામિન C હોય છે. તેનો ઉપયોગ ખોરાક અને પીણાંમાં થાય છે. તેને ઘા કે દાઝેલી જગ્યાએ ન લગાવો.">
-Lemons contain vitamin C and are used in food and drinks. Lemon juice should not be applied to wounds or burns.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600" alt="Potato">
-<h3 data-en="Potato" data-gu="બટાકા">Potato</h3>
-<p data-en="Potatoes provide carbohydrates and are used in many dishes. Do not put raw potato on burns or injuries."
-data-gu="બટાકા કાર્બોહાઇડ્રેટ આપે છે અને અનેક વાનગીઓમાં વપરાય છે. કાચા બટાકા દાઝેલી જગ્યાએ ન લગાવો.">
-Potatoes provide carbohydrates and are used in many dishes. Do not put raw potato on burns or injuries.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?w=600" alt="Salt">
-<h3 data-en="Salt" data-gu="મીઠું">Salt</h3>
-<p data-en="Salt is used for seasoning food. Too much salt can be harmful. Do not put salt on wounds."
-data-gu="મીઠાનો ઉપયોગ ખોરાકમાં થાય છે. વધુ મીઠું નુકસાનકારક હોઈ શકે છે. ઘા પર મીઠું ન લગાવો.">
-Salt is used for seasoning food. Too much salt can be harmful. Do not put salt on wounds.
-</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-</div>
+<section id="favouritesPage" class="page">
+  <div class="container">
+    <button class="back" onclick="showHome()" id="favBack">← Back</button>
+    <h2 id="favouritesTitle">Your Favourites</h2>
+    <div id="favouritesGrid" class="grid"></div>
+  </div>
 </section>
 
-<!-- FIRST AID -->
-<section id="firstaid">
+<section id="aboutPage" class="page">
+  <div class="container detail-content">
+    <button class="back" onclick="showHome()" id="aboutBack">← Back</button>
 
-<div class="section-title">
-<h2 data-en="🩹 Emergency First Aid" data-gu="🩹 પ્રાથમિક સારવાર">🩹 Emergency First Aid</h2>
-<p data-en="Basic safety information. Ask an adult for help."
-data-gu="મૂળભૂત સલામતીની માહિતી. મદદ માટે મોટા વ્યક્તિને જણાવો.">
-Basic safety information. Ask an adult for help.
-</p>
-</div>
+    <h2 id="aboutTitle">About MEDIC</h2>
+    <p id="aboutIntro"></p>
 
-<div class="notice">
-<b>IMPORTANT:</b> First aid is temporary care. It does not replace professional medical treatment. In an emergency in India, call <b>112</b>.
-</div>
+    <h3 id="missionTitle">Our Mission</h3>
+    <p id="missionText"></p>
 
-<div class="grid" id="firstAidCards">
+    <h3 id="exploreTitle">What You Can Explore</h3>
+    <p id="exploreText"></p>
 
-<article class="card">
-<img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=600" alt="First aid bandages">
-<h3>Minor Cuts</h3>
-<p>Wash hands. Rinse the cut with clean running water. Apply gentle pressure with clean gauze if bleeding. Cover with a clean dressing. Get medical help for deep wounds or bleeding that will not stop.</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
+    <h3 id="creatorTitle">Creator</h3>
+    <p>KRISHAV TRIPATHI</p>
 
-<article class="card">
-<img src="https://images.unsplash.com/photo-1603398938378-e54eab446dde?w=600" alt="First aid care">
-<h3>Burns</h3>
-<p>Cool the burn under cool running water for 20 minutes. Remove nearby jewellery or clothing if it is not stuck. Do not use ice, toothpaste, oil, butter or turmeric. Get adult and medical help.</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
+    <h3 id="developersTitle">Developers</h3>
+    <p>VEDANT VYAS, ADITYA DAVE, DEVAM PATEL, BHAVYA PATEL, HET</p>
 
-<article class="card">
-<img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600" alt="Medical care">
-<h3>Nosebleed</h3>
-<p>Sit upright and lean forward. Pinch the soft part of the nose continuously for 10–15 minutes. Do not tilt the head backwards. Seek help if bleeding continues or is severe.</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=600" alt="Emergency medical help">
-<h3>Choking</h3>
-<p>Call emergency services (112) and get immediate adult help. Follow the emergency dispatcher's instructions. A trained first aider should provide appropriate choking first aid. Do not give food or water.</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?w=600" alt="Cold compress">
-<h3>Sprain</h3>
-<p>Rest the affected area. Use a cold pack wrapped in cloth for short periods and elevate it if comfortable. Get medical help if pain or swelling is severe.</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-<article class="card">
-<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=600" alt="Healthcare">
-<h3>Insect Bite</h3>
-<p>Wash the area and use a cool compress. Tell an adult. Get emergency help immediately for breathing difficulty or swelling of the tongue or throat.</p>
-<button onclick="saveCard(this)">☆ Save Favourite</button>
-</article>
-
-</div>
-</section>
-
-<!-- FAVOURITES -->
-<section id="favourites">
-<div class="section-title">
-<h2>⭐ My Favourites</h2>
-<p>All your saved health information in one place.</p>
-</div>
-
-<div class="grid" id="favouriteCards"></div>
-<p id="emptyMessage" class="small" style="text-align:center">
-No favourites saved yet.
-</p>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-
-<div class="section-title">
-<h2>ABOUT MEDIC</h2>
-</div>
-
-<div class="notice">
-MEDIC is an educational health-awareness website exploring everyday kitchen ingredients, their traditional uses, common health concerns and basic first-aid practices.
-
-<br><br>
-
-Our goal is to help people learn about health and make safer choices.
-
-<br><br>
-
-<b>Disclaimer:</b> MEDIC does not diagnose illnesses or replace doctors, medicines or emergency services.
-</div>
-
-<h2 style="text-align:center">OUR TEAM</h2>
-
-<div class="notice">
-<b>Creator:</b> KRISHAV TRIPATHI
-
-<br><br>
-
-<b>Developers:</b>
-<ul>
-<li>VEDANT VYAS</li>
-<li>ADITYA DAVE</li>
-<li>DEVAM PATEL</li>
-<li>BHAVYA PATEL</li>
-<li>HET</li>
-</ul>
-</div>
-
+    <div class="info">
+      <h3 id="disclaimerTitle">Important Disclaimer</h3>
+      <p id="disclaimerText"></p>
+    </div>
+  </div>
 </section>
 
 </main>
 
 <footer>
-<b style="font-size:22px;letter-spacing:4px">MEDIC</b>
-<br>
-Kitchen Knowledge, Healthier Choices.
-<br>
-Created by the MEDIC Team.
-<br>
-For emergencies in India: <b>112</b>
+  <strong>MEDIC</strong><br>
+  <span id="footerTagline">Kitchen Knowledge, Healthier Choices.</span><br>
+  <span id="footerCredits">Created by KRISHAV TRIPATHI | Developed by the MEDIC team</span>
 </footer>
 
 <script>
-let currentLanguage = "en";
+const ingredients = [
+{
+ id:"turmeric",
+ name:"Turmeric",
+ gu:"હળદર",
+ image:"https://images.unsplash.com/photo-1615485500704-8e990f9900f5?w=1000",
+ intro:"Turmeric is a golden-yellow spice commonly used in Indian cooking.",
+ introGu:"હળદર પીળા રંગનો મસાલો છે, જેનો ઉપયોગ ભારતીય રસોઈમાં થાય છે.",
+ helps:"Turmeric contains curcumin, a natural substance being studied for its effects on inflammation. It is not a cure for illness.",
+ helpsGu:"હળદરમાં કરક્યુમિન નામનું કુદરતી તત્વ હોય છે. સોજા પર તેની અસર વિશે અભ્યાસ થઈ રહ્યો છે. તે કોઈ રોગનો ઇલાજ નથી.",
+ usage:"Use a normal amount in everyday food, such as dal, vegetables or milk.",
+ usageGu:"દાળ, શાક અથવા દૂધ જેવી રોજિંદી વાનગીઓમાં સામાન્ય પ્રમાણમાં તેનો ઉપયોગ કરી શકાય છે.",
+ safety:"Large amounts or supplements may cause side effects or interact with medicines. Do not apply kitchen turmeric to serious wounds or burns.",
+ safetyGu:"વધુ પ્રમાણમાં અથવા સપ્લિમેન્ટ તરીકે લેવાથી આડઅસર થઈ શકે છે અને દવાઓ સાથે અસર થઈ શકે છે. ગંભીર ઘા અથવા દાઝવા પર રસોડાની હળદર ન લગાવો."
+},
+{
+ id:"ginger",
+ name:"Ginger",
+ gu:"આદુ",
+ image:"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=1000",
+ intro:"Ginger is a root used to add flavour to food and drinks.",
+ introGu:"આદુ એક મૂળ છે, જેનો ઉપયોગ ખોરાક અને પીણાંમાં સ્વાદ માટે થાય છે.",
+ helps:"Ginger may help some people with mild nausea. It does not replace medical treatment.",
+ helpsGu:"આદુ કેટલાક લોકોને હળવી ઉબકાની લાગણીમાં મદદરૂપ થઈ શકે છે. તે તબીબી સારવારનો વિકલ્પ નથી.",
+ usage:"Add a small amount to tea, soup or cooked food.",
+ usageGu:"ચા, સૂપ અથવા રાંધેલા ખોરાકમાં થોડું આદુ ઉમેરી શકાય છે.",
+ safety:"Too much ginger may cause stomach discomfort. Ask a healthcare professional if you take regular medicines.",
+ safetyGu:"વધુ આદુ ખાવાથી પેટમાં તકલીફ થઈ શકે છે. જો તમે નિયમિત દવા લેતા હોવ તો આરોગ્ય નિષ્ણાતની સલાહ લો."
+},
+{
+ id:"honey",
+ name:"Honey",
+ gu:"મધ",
+ image:"https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=1000",
+ intro:"Honey is a sweet food made by bees from flower nectar.",
+ introGu:"મધમાખીઓ ફૂલોના રસમાંથી મધ બનાવે છે.",
+ helps:"Honey may soothe a cough in some people. It does not treat the cause of every cough.",
+ helpsGu:"મધ કેટલાક લોકોને ઉધરસમાં રાહત આપી શકે છે. તે દરેક પ્રકારની ઉધરસનું કારણ દૂર કરતું નથી.",
+ usage:"Use a small amount in food or a warm drink.",
+ usageGu:"ખોરાક અથવા ગરમ પીણાંમાં થોડું મધ વાપરી શકાય છે.",
+ safety:"Honey must never be given to babies under 1 year old. It is also high in natural sugars.",
+ safetyGu:"એક વર્ષથી નાનાં બાળકોને મધ ક્યારેય આપવું નહીં. તેમાં કુદરતી ખાંડનું પ્રમાણ પણ વધારે હોય છે."
+},
+{
+ id:"peppermint",
+ name:"Peppermint",
+ gu:"ફુદીનો",
+ image:"https://images.unsplash.com/photo-1628557044797-f21a177c37ec?w=1000",
+ intro:"Peppermint is an aromatic herb used in food and drinks.",
+ introGu:"ફુદીનો સુગંધિત પાનવાળી વનસ્પતિ છે, જેનો ઉપયોગ ખોરાક અને પીણાંમાં થાય છે.",
+ helps:"Peppermint flavour can feel refreshing. Some peppermint products are studied for digestive discomfort.",
+ helpsGu:"ફુદીનાનો સ્વાદ તાજગીનો અનુભવ કરાવી શકે છે. પાચનની તકલીફ માટે ફુદીનાની કેટલીક વસ્તુઓ પર અભ્યાસ થયો છે.",
+ usage:"Add fresh leaves to chutney, salads or drinks.",
+ usageGu:"ચટણી, સલાડ અથવા પીણાંમાં તાજાં પાન ઉમેરી શકાય છે.",
+ safety:"Peppermint may worsen heartburn in some people. Do not swallow essential oils.",
+ safetyGu:"કેટલાક લોકોને ફુદીનાથી છાતીમાં બળતરા વધી શકે છે. ફુદીનાનું એસેન્શિયલ ઓઇલ પીવું નહીં."
+},
+{
+ id:"lemon",
+ name:"Lemon",
+ gu:"લીંબુ",
+ image:"https://images.unsplash.com/photo-1590502593747-42a996133562?w=1000",
+ intro:"Lemon is a citrus fruit with a sour taste and vitamin C.",
+ introGu:"લીંબુ ખાટા સ્વાદવાળું ફળ છે, જેમાં વિટામિન C હોય છે.",
+ helps:"Lemon can add flavour and vitamin C to meals. It does not cure colds.",
+ helpsGu:"લીંબુ ખોરાકમાં સ્વાદ અને વિટામિન C ઉમેરે છે. તે શરદી મટાડતું નથી.",
+ usage:"Add lemon juice to water, salads or cooked dishes.",
+ usageGu:"પાણી, સલાડ અથવા રાંધેલી વાનગીઓમાં લીંબુનો રસ ઉમેરી શકાય છે.",
+ safety:"Its acidity may affect tooth enamel. Avoid applying lemon juice directly to skin, especially before sunlight.",
+ safetyGu:"લીંબુની ખટાશ દાંતના ઉપરના પડને અસર કરી શકે છે. ખાસ કરીને તડકામાં જતાં પહેલાં ત્વચા પર સીધો લીંબુનો રસ ન લગાવો."
+},
+{
+ id:"garlic",
+ name:"Garlic",
+ gu:"લસણ",
+ image:"https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=1000",
+ intro:"Garlic is a strongly flavoured ingredient used in many cuisines.",
+ introGu:"લસણ તીવ્ર સ્વાદ ધરાવતું ખાદ્ય પદાર્થ છે, જે ઘણી વાનગીઓમાં વપરાય છે.",
+ helps:"Garlic is part of a varied diet. Some studies examine its possible effects on heart health, but it is not a medicine.",
+ helpsGu:"લસણ સંતુલિત આહારનો એક ભાગ છે. હૃદયના સ્વાસ્થ્ય પર તેની સંભવિત અસર અંગે અભ્યાસ થાય છે, પરંતુ તે દવા નથી.",
+ usage:"Use it in cooked vegetables, dals, sauces and soups.",
+ usageGu:"શાક, દાળ, સોસ અને સૂપમાં તેનો ઉપયોગ કરી શકાય છે.",
+ safety:"Large amounts may cause stomach upset and may interact with some medicines.",
+ safetyGu:"વધુ પ્રમાણમાં ખાવાથી પેટમાં તકલીફ થઈ શકે છે અને કેટલીક દવાઓ સાથે તેની અસર થઈ શકે છે."
+}
+];
 
-/* LANGUAGE */
-function setLanguage(language) {
-  currentLanguage = language;
-  document.documentElement.lang = language === "gu" ? "gu" : "en";
+const translations={
+ en:{
+  home:"Home",fav:"♡ Favourites",about:"ⓘ About",
+  hero:"Kitchen Knowledge, <span class='accent'>Healthier Choices.</span>",
+  heroText:"Explore everyday kitchen ingredients, their traditional uses and basic health awareness.",
+  library:"Ingredient Library",libraryText:"Select an ingredient to learn more about it.",
+  search:"Search ingredients...",saved:"♡ Saved",back:"← Back",
+  favourites:"Your Favourites",aboutTitle:"About MEDIC",
+  intro:"MEDIC is an educational health-awareness website exploring everyday kitchen ingredients, traditional uses, common health concerns and basic first-aid practices. It helps users learn and make safer choices.",
+  mission:"Our Mission",
+  missionText:"Our mission is to share simple, responsible and easy-to-understand health awareness.",
+  explore:"What You Can Explore",
+  exploreText:"Explore ingredient information, traditional uses, basic health awareness and first-aid learning.",
+  creator:"Creator",developers:"Developers",
+  disclaimer:"Important Disclaimer",
+  disclaimerText:"MEDIC is for education only. Kitchen ingredients are not a replacement for medical care. For serious symptoms, injuries or emergencies, contact a healthcare professional or emergency services.",
+  footer:"Created by KRISHAV TRIPATHI | Developed by the MEDIC team",
+  aboutIngredient:"About this ingredient",
+  helps:"What may it help with?",
+  usage:"Everyday use",
+  safety:"Important safety information",
+  save:"♡ Save to Favourites",
+  remove:"♥ Remove from Favourites",
+  empty:"No favourites saved yet.",
+  noResults:"No ingredients found."
+ },
+ gu:{
+  home:"હોમ",fav:"♡ મનપસંદ",about:"ⓘ વિશે",
+  hero:"રસોડાનું જ્ઞાન, <span class='accent'>વધુ સ્વસ્થ પસંદગીઓ.</span>",
+  heroText:"રોજિંદી રસોડાની સામગ્રી, તેના પરંપરાગત ઉપયોગો અને આરોગ્ય વિશેની મૂળભૂત માહિતી જાણો.",
+  library:"સામગ્રીની યાદી",libraryText:"વધુ જાણવા માટે કોઈ સામગ્રી પસંદ કરો.",
+  search:"સામગ્રી શોધો...",saved:"♡ સાચવેલી",back:"← પાછા જાઓ",
+  favourites:"તમારી મનપસંદ યાદી",aboutTitle:"MEDIC વિશે",
+  intro:"MEDIC એક શૈક્ષણિક આરોગ્ય-જાગૃતિ વેબસાઇટ છે. અહીં રોજિંદી રસોડાની સામગ્રી, તેના પરંપરાગત ઉપયોગો, સામાન્ય આરોગ્ય સમસ્યાઓ અને પ્રાથમિક સારવાર વિશે માહિતી આપવામાં આવે છે. તે લોકોને શીખવામાં અને વધુ સુરક્ષિત પસંદગીઓ કરવામાં મદદ કરે છે.",
+  mission:"અમારું ધ્યેય",
+  missionText:"સરળ અને સમજાય તેવી આરોગ્ય જાગૃતિની માહિતી જવાબદારીપૂર્વક પહોંચાડવી અમારું ધ્યેય છે.",
+  explore:"તમે અહીં શું જાણી શકો છો",
+  exploreText:"સામગ્રી વિશેની માહિતી, પરંપરાગત ઉપયોગો, આરોગ્ય જાગૃતિ અને પ્રાથમિક સારવાર વિશે જાણો.",
+  creator:"નિર્માતા",developers:"વિકાસકર્તાઓ",
+  disclaimer:"મહત્વપૂર્ણ સૂચના",
+  disclaimerText:"MEDIC માત્ર શૈક્ષણિક માહિતી માટે છે. રસોડાની સામગ્રી તબીબી સારવારનો વિકલ્પ નથી. ગંભીર લક્ષણો, ઈજા અથવા કટોકટીમાં આરોગ્ય નિષ્ણાત અથવા કટોકટી સેવાઓનો સંપર્ક કરો.",
+  footer:"નિર્માતા: KRISHAV TRIPATHI | MEDIC ટીમ દ્વારા વિકસિત",
+  aboutIngredient:"આ સામગ્રી વિશે",
+  helps:"તે શામાં મદદરૂપ થઈ શકે?",
+  usage:"રોજિંદો ઉપયોગ",
+  safety:"મહત્વપૂર્ણ સુરક્ષા માહિતી",
+  save:"♡ મનપસંદમાં સાચવો",
+  remove:"♥ મનપસંદમાંથી દૂર કરો",
+  empty:"હજુ સુધી કંઈ સાચવ્યું નથી.",
+  noResults:"કોઈ સામગ્રી મળી નથી."
+ }
+};
 
-  document.querySelectorAll("[data-en][data-gu]").forEach(element => {
-    element.textContent = element.dataset[language];
-  });
+let language="en";
+let currentPage="homePage";
+let currentIngredient=null;
+let favourites=JSON.parse(localStorage.getItem("medicFavourites")||"[]");
+
+function t(key){return translations[language][key]||key}
+function ingredientName(item){return language==="gu"?item.gu:item.name}
+function ingredientText(item,key){return language==="gu"?item[key+"Gu"]:item[key]}
+
+function setPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ currentPage=id;
+ window.scrollTo(0,0);
 }
 
-/* DARK AND LIGHT THEME */
-function applyTheme() {
-  const savedTheme = localStorage.getItem("medicTheme") || "dark";
-  document.body.classList.toggle("light", savedTheme === "light");
+function showHome(){
+ setPage("homePage");
+ renderIngredients();
 }
 
-function toggleTheme() {
-  const newTheme = document.body.classList.contains("light")
-    ? "dark"
-    : "light";
-
-  localStorage.setItem("medicTheme", newTheme);
-  applyTheme();
+function imageFallback(img){
+ img.onerror=null;
+ img.src="https://placehold.co/900x500/171717/ffffff?text=MEDIC+Ingredient";
 }
 
-applyTheme();
-
-/* SEARCH */
-function filterCards(inputId, containerId) {
-  const query = document.getElementById(inputId).value.toLowerCase();
-  const cards = document.querySelectorAll("#" + containerId + " .card");
-
-  cards.forEach(card => {
-    card.classList.toggle(
-      "hidden",
-      !card.innerText.toLowerCase().includes(query)
-    );
-  });
+function cardHTML(item){
+ return `
+ <article class="card" onclick="showDetail('${item.id}')">
+  <img src="${item.image}" alt="${item.name}" loading="lazy"
+       onerror="imageFallback(this)">
+  <div class="card-content">
+   <span class="tag">MEDIC INGREDIENT</span>
+   <h3>${ingredientName(item)}</h3>
+   <p>${ingredientText(item,"intro")}</p>
+   <div class="card-actions">
+    <button onclick="event.stopPropagation();toggleFavourite('${item.id}')">
+     ${favourites.includes(item.id)?"♥":"♡"}
+    </button>
+    <span class="tag">${language==="gu"?"વધુ જાણો →":"Explore →"}</span>
+   </div>
+  </div>
+ </article>`;
 }
 
-/* FAVOURITES */
-function getFavourites() {
-  try {
-    return JSON.parse(localStorage.getItem("medicFavourites") || "[]");
-  } catch (error) {
-    return [];
-  }
+function renderIngredients(){
+ const query=document.getElementById("searchInput").value.trim().toLowerCase();
+ const list=ingredients.filter(item=>
+  item.name.toLowerCase().includes(query)||
+  item.gu.includes(query)
+ );
+ document.getElementById("ingredientGrid").innerHTML=
+  list.length?list.map(cardHTML).join():`<div class="empty">${t("noResults")}</div>`;
 }
 
-function saveCard(button) {
-  const card = button.closest(".card");
-  const favourites = getFavourites();
+function showDetail(id){
+ const item=ingredients.find(x=>x.id===id);
+ if(!item)return;
+ currentIngredient=id;
 
-  const content = card.cloneNode(true);
-  content.querySelectorAll("button").forEach(btn => btn.remove());
+ document.getElementById("detailContent").innerHTML=`
+  <img class="detail-img" src="${item.image}" alt="${item.name}"
+       onerror="imageFallback(this)">
+  <h2>${ingredientName(item)}</h2>
 
-  const html = content.outerHTML;
+  <h3>${t("aboutIngredient")}</h3>
+  <p>${ingredientText(item,"intro")}</p>
 
-  if (favourites.includes(html)) {
-    alert("Already saved in your favourites!");
-    return;
-  }
+  <h3>${t("helps")}</h3>
+  <p>${ingredientText(item,"helps")}</p>
 
-  favourites.push(html);
-  localStorage.setItem("medicFavourites", JSON.stringify(favourites));
+  <h3>${t("usage")}</h3>
+  <p>${ingredientText(item,"usage")}</p>
 
-  displayFavourites();
-  alert("Added to favour
+  <div class="info">
+   <h3>${t("safety")}</h3>
+   <p>${ingredientText(item,"safety")}</p>
+  </div>
+
+  <button onclick="toggleFavourite('${item.id}')">
+   ${favourites.includes(item.id)?t("remove"):t("save")}
+  </button>
+ `;
+ document.getElementById("detailBack").textContent=t("back");
+ setPage("detailPage");
+}
+
+function toggleFavourite(id){
+ if(favourites.includes(id)){
+  favourites=favourites.filter(x=>x!==id);
+ }else{
+  favourites.push(id);
+ }
+ localStorage.setItem("medicFavourites",JSON.stringify(favourites));
+
+ if(currentPage==="detailPage"){
+  showDetail(id);
+ }else if(currentPage==="favouritesPage"){
+  showFavourites();
+ }else{
+  renderIngredients();
+ }
+}
+
+function showFavourites(){
+ const list=ingredients.filter(item=>favourites.includes(item.id));
+ document.getElementById("favouritesTitle").textContent=t("favourites");
+ document.getElementById("favBack").textContent=t("back");
+ document.getElementById("favouritesGrid").innerHTML=
+  list.length?list.map(cardHTML).join():`<div class="empty">${t("empty")}</div>`;
+ setPage("favouritesPage");
+}
+
+function showAbout(){
+ document.getElementById("aboutTitle").textContent=t("aboutTitle");
+ document.getElementById("aboutIntro").textContent=t("intro");
+ document.getElementById("missionTitle").textContent=t("mission");
+ document.getElementById("missionText").textContent=t("missionText");
+ document.getElementById("exploreTitle").textContent=t("explore");
+ document.getElementById("exploreText").textContent=t("exploreText");
+ document.getElementById("creatorTitle").textContent=t("creator");
+ document.getElementById("developersTitle").textContent=t("developers");
+ document.getElementById("disclaimerTitle").textContent=t("disclaimer");
+ document.getElementById("disclaimerText").textContent=t("disclaimerText");
+ document.getElementById("aboutBack").textContent=t("back");
+ setPage("aboutPage");
+}
+
+function toggleLanguage(){
+ language=language==="en"?"gu":"en";
+ document.documentElement.lang=language;
+ updateLanguage();
+}
+
+function updateLanguage(){
+ document.getElementById("homeBtn").textContent=t("home");
+ document.getElementById("favBtn").textContent=t("fav");
+ document.getElementById("aboutBtn").textContent=t("about");
+ document.getElementById("langBtn").textContent=language==="en"?"ગુજરાતી":"English";
+
+ document.getElementById("heroTitle").innerHTML=t("hero");
+ document.getElementById("heroText").textContent=t("heroText");
+ document.getElementById("libraryTitle").textContent=t("library");
+ document.getElementById("libraryText").textContent=t("libraryText");
+ document.getElementById("searchInput").placeholder=t("search");
+ document.getElementById("savedBtn").textContent=t("saved");
+
+ document.getElementById("footerTagline").textContent=
+  language==="en"?"Kitchen Knowledge, Healthier Choices.":"રસોડાનું જ્ઞાન, વધુ સ્વસ્થ પસંદગીઓ.";
+ document.getElementById("footerCredits").textContent=t("footer");
+
+ if(currentPage==="aboutPage"){
+  showAbout();
+ }else if(currentPage==="favouritesPage"){
+  showFavourites();
+ }else if(currentPage==="detailPage"&&currentIngredient){
+  showDetail(currentIngredient);
+ }else{
+  renderIngredients();
+ }
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ const light=document.body.classList.contains("light");
+ document.getElementById("themeBtn").textContent=light?"☾ Dark":"☀ Light";
+ localStorage.setItem("medicTheme",light?"light":"dark");
+}
+
+if(localStorage.getItem("medicTheme")==="light"){
+ document.body.classList.add("light");
+ document.getElementById("themeBtn").textContent="☾ Dark";
+}
+
+showHome();
+updateLanguage();
+</script>
+
+</body>
+</html>
