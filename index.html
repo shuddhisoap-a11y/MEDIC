@@ -4,773 +4,1009 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEDIC - Kitchen Health Guide</title>
+<title>MEDIC | Kitchen Knowledge, Healthier Choices</title>
 
 <style>
 :root {
   --bg:#080808;
-  --card:#171717;
+  --card:#151515;
   --text:#f5f5f5;
   --muted:#aaa;
-  --border:#333;
+  --accent:#36d6a0;
+  --border:#292929;
+  --input:#202020;
 }
 body.light {
-  --bg:#f5f5f5;
-  --card:#fff;
+  --bg:#f4f5f5;
+  --card:#ffffff;
   --text:#171717;
   --muted:#666;
+  --accent:#087f60;
   --border:#ddd;
+  --input:#eee;
 }
-* {
-  box-sizing:border-box;
-}
+* { box-sizing:border-box; }
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Arial,sans-serif;
+  transition:.2s;
 }
 header {
-  padding:22px 5%;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--bg);
   border-bottom:1px solid var(--border);
+  padding:12px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
 .brand {
   display:flex;
   align-items:center;
-  gap:12px;
-  margin-bottom:20px;
+  gap:10px;
 }
 .brand img {
-  width:48px;
-  height:48px;
+  width:43px;
+  height:43px;
   object-fit:contain;
+  border-radius:10px;
 }
 .brand h1 {
-  font-size:38px;
-  letter-spacing:5px;
   margin:0;
+  font-size:23px;
+  letter-spacing:2px;
 }
-nav {
+.brand small {
+  color:var(--muted);
+  font-size:10px;
+}
+.header-actions {
   display:flex;
-  gap:10px;
+  gap:8px;
   flex-wrap:wrap;
 }
-button {
+button,select {
+  border:1px solid var(--border);
   background:var(--card);
   color:var(--text);
-  border:1px solid var(--border);
-  padding:13px 16px;
-  border-radius:12px;
+  border-radius:9px;
+  padding:10px 12px;
   cursor:pointer;
-  font-size:15px;
 }
-button:hover {
-  border-color:var(--text);
-}
-.navbtn {
-  flex:1;
-  min-width:100px;
-}
-main {
-  max-width:1150px;
-  margin:auto;
-  padding:30px 18px 60px;
-}
+button:hover { border-color:var(--accent); }
 .hero {
-  padding:20px 0;
+  padding:55px 6% 35px;
+  text-align:center;
 }
 .hero h2 {
-  font-size:30px;
-  margin:0 0 10px;
+  font-size:clamp(28px,5vw,48px);
+  margin:0 0 12px;
 }
+.hero h2 span { color:var(--accent); }
 .hero p {
   color:var(--muted);
-  line-height:1.6;
+  max-width:650px;
+  margin:auto;
+  line-height:1.7;
 }
-.searchrow {
+.search-area {
+  max-width:650px;
+  margin:25px auto 0;
   display:flex;
-  gap:12px;
-  margin:22px 0;
+  gap:10px;
 }
-input {
+.search-area input {
   flex:1;
   min-width:0;
-  padding:17px;
-  border-radius:12px;
+  padding:14px;
+  border-radius:10px;
   border:1px solid var(--border);
-  background:var(--card);
+  background:var(--input);
   color:var(--text);
-  font-size:16px;
+  font-size:15px;
+}
+.nav {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  padding:10px 5% 25px;
+}
+.nav button.active {
+  background:var(--accent);
+  color:#06130e;
+  border-color:var(--accent);
+  font-weight:bold;
+}
+main {
+  max-width:1200px;
+  margin:auto;
+  padding:10px 5% 50px;
+}
+.section-title {
+  margin:15px 0 20px;
+  font-size:23px;
 }
 .grid {
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
   gap:18px;
 }
-.ingredient {
+.card {
   background:var(--card);
   border:1px solid var(--border);
-  border-radius:16px;
+  border-radius:15px;
   overflow:hidden;
+  cursor:pointer;
+  transition:.2s;
 }
-.ingredient img {
+.card:hover {
+  transform:translateY(-4px);
+  border-color:var(--accent);
+}
+.card img {
   width:100%;
-  height:175px;
+  height:165px;
   object-fit:cover;
-  display:block;
-  background:#292929;
+  background:#222;
 }
-.cardbody {
-  padding:15px;
-}
-.cardbody h3 {
-  margin:0 0 8px;
-}
-.cardbody p {
+.card-content { padding:15px; }
+.card h3 { margin:0 0 7px; }
+.card p {
   color:var(--muted);
+  font-size:13px;
   line-height:1.5;
 }
-.cardactions {
+.card-bottom {
   display:flex;
+  justify-content:space-between;
+  align-items:center;
   gap:8px;
 }
-.cardactions button {
-  flex:1;
+.tag {
+  color:var(--accent);
+  font-size:12px;
 }
-.detail {
+.fav {
+  font-size:19px;
+  border:0;
+  background:transparent;
+  padding:4px 8px;
+}
+.page {
+  max-width:850px;
+  margin:15px auto;
   background:var(--card);
   border:1px solid var(--border);
   border-radius:16px;
   padding:20px;
 }
-.detail img {
+.detail-img {
   width:100%;
   max-height:340px;
   object-fit:cover;
-  border-radius:13px;
+  border-radius:12px;
 }
-.detail p {
-  color:var(--muted);
+.detail h2 { margin-top:18px; }
+.detail p,.detail li {
   line-height:1.7;
-}
-.about {
-  background:var(--card);
-  padding:24px;
-  border:1px solid var(--border);
-  border-radius:16px;
-  line-height:1.7;
-}
-.about img {
-  width:100%;
-  max-height:250px;
-  object-fit:cover;
-}
-.hidden {
-  display:none!important;
-}
-.empty {
   color:var(--muted);
-  padding:35px 5px;
-  text-align:center;
+}
+.detail h3 { color:var(--accent); }
+.about-logo {
+  width:100px;
+  height:100px;
+  object-fit:contain;
+  display:block;
+  margin:10px auto 20px;
+  border-radius:18px;
+}
+.about { text-align:center; }
+.about p {
+  color:var(--muted);
+  line-height:1.8;
+}
+.credits {
+  background:var(--input);
+  padding:16px;
+  border-radius:12px;
+  margin-top:18px;
+  text-align:left;
+}
+.credits p { margin:10px 0; }
+.notice {
+  border-left:3px solid var(--accent);
+  background:var(--input);
+  padding:13px;
+  margin-top:18px;
+  border-radius:7px;
+  color:var(--muted);
+  line-height:1.6;
+  font-size:13px;
 }
 footer {
   text-align:center;
-  padding:35px 15px;
   border-top:1px solid var(--border);
+  padding:25px 5%;
   color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
 }
-.small {
-  font-size:13px;
+.hidden { display:none !important; }
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:40px 10px;
 }
-@media(max-width:550px) {
-  .brand h1 {
-    font-size:32px;
-  }
-  .searchrow {
-    flex-wrap:wrap;
-  }
-  .searchrow input {
-    width:100%;
-  }
-  .grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-  }
-  .ingredient img {
-    height:125px;
-  }
+@media(max-width:500px) {
+  header { padding:10px 3%; }
+  .brand h1 { font-size:19px; }
+  .brand small { display:none; }
+  .header-actions button { padding:8px; }
+  .hero { padding-top:35px; }
+  .search-area { flex-direction:column; }
 }
 </style>
 </head>
 
 <body>
+
 <header>
   <div class="brand">
     <img src="logo.png" alt="MEDIC logo"
-    onerror="this.style.display='none'">
-    <h1>MEDIC</h1>
+      onerror="this.style.display='none'">
+    <div>
+      <h1>MEDIC</h1>
+      <small>Kitchen Knowledge, Healthier Choices.</small>
+    </div>
   </div>
 
-  <nav>
-    <button class="navbtn" onclick="showHome()">Home</button>
-    <button class="navbtn" onclick="showFavourites()">♡ Favourites</button>
-    <button class="navbtn" onclick="showAbout()">ⓘ About</button>
-    <button class="navbtn" onclick="toggleLanguage()" id="languageBtn">ગુજરાતી</button>
-    <button class="navbtn" onclick="toggleTheme()" id="themeBtn">☀ Light</button>
-  </nav>
+  <div class="header-actions">
+    <select id="language" onchange="changeLanguage()">
+      <option value="en">English</option>
+      <option value="gu">ગુજરાતી</option>
+    </select>
+    <button onclick="toggleTheme()" id="themeButton">☀️</button>
+    <button onclick="showAbout()" title="About MEDIC">ⓘ</button>
+  </div>
 </header>
 
-<main>
-  <section id="homeView">
-    <div class="hero">
-      <h2 id="heroTitle">Kitchen Knowledge, Healthier Choices.</h2>
-      <p id="heroDescription">
-        Explore everyday kitchen ingredients and their traditional uses.
-      </p>
-    </div>
+<section class="hero" id="hero">
+  <h2 id="heroTitle">Discover the <span>Power of Your Kitchen</span></h2>
+  <p id="heroText">
+    Explore everyday kitchen ingredients, their traditional uses,
+    helpful qualities and basic health information.
+  </p>
 
-    <div class="searchrow">
-      <input id="searchInput" type="search"
+  <div class="search-area">
+    <input id="searchInput" type="search"
       placeholder="Search ingredients..."
       oninput="renderIngredients()">
-      <button onclick="showFavourites()">♡ Saved</button>
-    </div>
+    <button onclick="showFavourites()" id="favButton">♡ Favourites</button>
+  </div>
+</section>
 
+<nav class="nav" id="navigation">
+  <button class="active" onclick="showHome()" id="homeNav">Home</button>
+  <button onclick="showFavourites()" id="favouritesNav">Favourites</button>
+  <button onclick="showAbout()" id="aboutNav">About MEDIC</button>
+</nav>
+
+<main>
+  <section id="homePage">
+    <h2 class="section-title" id="libraryTitle">Ingredient Library</h2>
     <div class="grid" id="ingredientGrid"></div>
   </section>
 
-  <section id="detailView" class="hidden"></section>
-  <section id="favouritesView" class="hidden"></section>
-  <section id="aboutView" class="hidden"></section>
+  <section id="detailPage" class="hidden"></section>
+
+  <section id="favouritesPage" class="hidden">
+    <h2 class="section-title" id="favouriteTitle">Your Favourites</h2>
+    <div class="grid" id="favouriteGrid"></div>
+  </section>
+
+  <section id="aboutPage" class="page hidden">
+    <div class="about">
+      <img src="logo.png" class="about-logo" alt="MEDIC logo"
+        onerror="this.style.display='none'">
+
+      <h2>About MEDIC</h2>
+      <p id="aboutDescription">
+        MEDIC is an educational health-awareness website that explores
+        everyday kitchen ingredients, their traditional uses and basic
+        first-aid knowledge. It helps visitors understand kitchen
+        ingredients and make informed choices.
+      </p>
+
+      <h3>Our Mission</h3>
+      <p>
+        To make basic health awareness and kitchen knowledge easy to
+        understand through simple explanations and useful information.
+      </p>
+
+      <h3>What You Can Explore</h3>
+      <p>
+        Ingredient information, traditional uses, common household
+        applications, simple health education and basic first-aid awareness.
+      </p>
+    </div>
+
+    <div class="credits">
+      <h3>Website Credits</h3>
+      <p><strong>Website Name:</strong> MEDIC</p>
+      <p><strong>Creator:</strong> KRISHAV TRIPATHI</p>
+      <p><strong>Developers:</strong></p>
+      <p>
+        VEDANT VYAS, ADITYA DAVE, DEVAM PATEL,
+        BHAVYA PATEL, HET DUDHATRA, VRAJ DESAI
+      </p>
+    </div>
+
+    <div class="notice">
+      <strong>Educational Disclaimer:</strong>
+      MEDIC provides general educational information only.
+      Kitchen ingredients are not substitutes for medicines,
+      professional medical advice or emergency treatment.
+      For serious symptoms, contact a qualified healthcare professional.
+    </div>
+
+    <div class="notice">
+      <strong>Copyright Notice:</strong><br>
+      © 2026 MEDIC. All Rights Reserved.<br>
+      Original MEDIC content, website design and materials are protected
+      by applicable copyright laws. Unauthorized copying, reproduction,
+      modification or distribution of original MEDIC content is
+      prohibited without permission. Third-party images belong to their
+      respective owners and are subject to their licences and terms.
+    </div>
+  </section>
 </main>
 
 <footer>
-  <h2>MEDIC</h2>
-  <p>Kitchen Knowledge, Healthier Choices.</p>
-  <p class="small">Educational Health Awareness Project</p>
+  <strong>MEDIC</strong><br>
+  Kitchen Knowledge, Healthier Choices.<br>
+  Creator: KRISHAV TRIPATHI<br>
+  Developers: VEDANT VYAS, ADITYA DAVE, DEVAM PATEL,
+  BHAVYA PATEL, HET DUDHATRA, VRAJ DESAI<br>
+  © 2026 MEDIC. All Rights Reserved.
 </footer>
 
 <script>
-
 const ingredients = [
 {
-id:"turmeric",
-en:"Turmeric",gu:"હળદર",
-photo:"https://images.unsplash.com/photo-1615485500704-8e990f9900f5?w=700",
-about:"A golden-yellow spice containing curcumin.",
-aboutGu:"કર્ક્યુમિન ધરાવતો પીળા રંગનો મસાલો.",
-benefit:"Contains antioxidant compounds.",
-benefitGu:"તેમાં એન્ટીઑક્સિડન્ટ તત્વો હોય છે.",
-uses:"Curries, vegetables, dal and soups.",
-usesGu:"શાક, દાળ, કઢી અને સૂપમાં.",
-how:"Add a small amount to cooked food.",
-howGu:"રાંધેલા ભોજનમાં થોડી હળદર ઉમેરો.",
-traditional:"Traditionally used in Indian cooking.",
-traditionalGu:"ભારતીય રસોઈમાં પરંપરાગત ઉપયોગ."
+ id:"turmeric",
+ en:"Turmeric",
+ gu:"હળદર",
+ emoji:"🌼",
+ image:"https://images.unsplash.com/photo-1615485500704-8e990f9900f5?w=900",
+ about:"Turmeric is a golden-yellow spice commonly used in Indian cooking. It contains a natural compound called curcumin.",
+ aboutGu:"હળદર ભારતીય રસોઈમાં વપરાતો પીળા રંગનો મસાલો છે. તેમાં કર્ક્યુમિન નામનું કુદરતી તત્ત્વ હોય છે.",
+ benefits:"Turmeric contains antioxidant compounds and is traditionally used in food and household preparations.",
+ benefitsGu:"હળદરમાં એન્ટિઑક્સિડન્ટ તત્ત્વો હોય છે અને તેનો ઉપયોગ પરંપરાગત રીતે ખોરાકમાં થાય છે.",
+ where:"Dal, vegetables, curry, milk-based recipes and spice mixtures.",
+ whereGu:"દાળ, શાકભાજી, કઢી, દૂધની વાનગીઓ અને મસાલાના મિશ્રણમાં.",
+ how:"Use a small culinary quantity while cooking. It can be added to soups, vegetables and curries.",
+ howGu:"રસોઈ બનાવતી વખતે ઓછી ખાદ્ય માત્રામાં ઉમેરો. સૂપ, શાક અને કઢીમાં તેનો ઉપયોગ કરી શકાય છે.",
+ traditional:"Traditionally used in Indian cooking and household practices.",
+ traditionalGu:"ભારતીય રસોઈ અને ઘરેલુ પરંપરાઓમાં તેનો ઉપયોગ થતો આવ્યો છે."
 },
 {
-id:"ginger",
-en:"Ginger",gu:"આદુ",
-photo:"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=700",
-about:"An aromatic underground stem used as a spice.",
-aboutGu:"મસાલા તરીકે વપરાતું સુગંધિત ભૂગર્ભ પ્રકાંડ.",
-benefit:"Studied for digestive comfort.",
-benefitGu:"પાચનના આરામ માટે તેનો અભ્યાસ થયો છે.",
-uses:"Tea, soups, chutneys and vegetables.",
-usesGu:"ચા, સૂપ, ચટણી અને શાકમાં.",
-how:"Wash, peel and grate into food.",
-howGu:"ધોઈને છોલો અને ભોજનમાં છીણીને ઉમેરો.",
-traditional:"Used in traditional warm drinks.",
-traditionalGu:"પરંપરાગત ગરમ પીણાંમાં ઉપયોગ."
+ id:"ginger",
+ en:"Ginger",
+ gu:"આદુ",
+ emoji:"🫚",
+ image:"https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=900",
+ about:"Ginger is a fragrant root used fresh, dried or powdered in food and drinks.",
+ aboutGu:"આદુ સુગંધિત મૂળ છે. તેનો ઉપયોગ તાજું, સૂકું અથવા પાવડર સ્વરૂપે થાય છે.",
+ benefits:"Ginger contains natural compounds called gingerols and is commonly used in food and warm drinks.",
+ benefitsGu:"આદુમાં જિન્જરોલ નામના કુદરતી તત્ત્વો હોય છે. તેનો ઉપયોગ ખોરાક અને ગરમ પીણાંમાં થાય છે.",
+ where:"Tea, soups, vegetables, chutneys and curries.",
+ whereGu:"ચા, સૂપ, શાકભાજી, ચટણી અને કઢીમાં.",
+ how:"Wash, peel if desired, and add small pieces or grated ginger to cooked food or tea.",
+ howGu:"ધોઈને જરૂર મુજબ છોલો અને નાના ટુકડા અથવા છીણેલું આદુ ચા કે રસોઈમાં ઉમેરો.",
+ traditional:"Traditionally used in Indian food and warm household drinks.",
+ traditionalGu:"ભારતીય ભોજન અને ઘરેલુ ગરમ પીણાંમાં પરંપરાગત રીતે વપરાય છે."
 },
 {
-id:"honey",
-en:"Honey",gu:"મધ",
-photo:"https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=700",
-about:"A naturally sweet food made by honeybees.",
-aboutGu:"મધમાખીઓ દ્વારા બનાવવામાં આવતો કુદરતી મીઠો ખોરાક.",
-benefit:"Provides quick energy and may soothe the throat.",
-benefitGu:"ઝડપી ઊર્જા આપે છે અને ગળાને આરામ આપી શકે છે.",
-uses:"Drinks, desserts and breakfast foods.",
-usesGu:"પીણાં, મીઠાઈ અને નાસ્તામાં.",
-how:"Add a little to food or drinks. Never give to babies under one year.",
-howGu:"ભોજન કે પીણાંમાં થોડું ઉમેરો. એક વર્ષથી નાના બાળકને ન આપો.",
-traditional:"Used in traditional drinks.",
-traditionalGu:"પરંપરાગત પીણાંમાં ઉપયોગ."
+ id:"honey",
+ en:"Honey",
+ gu:"મધ",
+ emoji:"🍯",
+ image:"https://images.unsplash.com/photo-1587049352851-8d4e89133924?w=900",
+ about:"Honey is a naturally sweet food made by honeybees from flower nectar.",
+ aboutGu:"મધ મધમાખીઓ ફૂલોના રસમાંથી બનાવે છે અને તે કુદરતી મીઠો ખોરાક છે.",
+ benefits:"Honey provides energy and is used as a sweetener in food and drinks.",
+ benefitsGu:"મધ ઊર્જા આપે છે અને ખોરાક તથા પીણાંમાં મીઠાશ માટે વપરાય છે.",
+ where:"Warm drinks, breakfast foods, desserts and homemade recipes.",
+ whereGu:"ગરમ પીણાં, નાસ્તાની વાનગીઓ, મીઠાઈ અને ઘરેલુ વાનગીઓમાં.",
+ how:"Add a small amount to food or a drink according to taste.",
+ howGu:"સ્વાદ મુજબ થોડું મધ ખોરાક અથવા પીણામાં ઉમેરો.",
+ traditional:"Traditionally used as a sweetener in many cultures.",
+ traditionalGu:"ઘણી સંસ્કૃતિઓમાં મધનો ઉપયોગ મીઠાશ માટે થતો આવ્યો છે.",
+ safety:"Never give honey to a child under 1 year old."
 },
 {
-id:"lemon",
-en:"Lemon",gu:"લીંબુ",
-photo:"https://images.unsplash.com/photo-1590502593747-42a996133562?w=700",
-about:"A citrus fruit known for its sour taste and vitamin C.",
-aboutGu:"ખાટા સ્વાદ અને વિટામિન C માટે જાણીતું સાઇટ્રસ ફળ.",
-benefit:"Vitamin C supports normal immune function.",
-benefitGu:"વિટામિન C સામાન્ય રોગપ્રતિકારક કાર્યમાં મદદ કરે છે.",
-uses:"Lemonade, salads and chutneys.",
-usesGu:"લીંબુ પાણી, સલાડ અને ચટણીમાં.",
-how:"Wash, cut and squeeze into food or water.",
-howGu:"ધોઈને કાપો અને રસ ભોજન કે પાણીમાં ઉમેરો.",
-traditional:"Used in refreshing drinks.",
-traditionalGu:"તાજગી આપતાં પીણાંમાં ઉપયોગ."
+ id:"lemon",
+ en:"Lemon",
+ gu:"લીંબુ",
+ emoji:"🍋",
+ image:"https://images.unsplash.com/photo-1590502593747-42a996133562?w=900",
+ about:"Lemon is a citrus fruit with a sour taste. It is a source of vitamin C.",
+ aboutGu:"લીંબુ ખાટા સ્વાદવાળું ખાટા ફળોના કુળનું ફળ છે. તે વિટામિન Cનો સ્ત્રોત છે.",
+ benefits:"Lemon adds flavour to food and provides vitamin C as part of a balanced diet.",
+ benefitsGu:"લીંબુ ખોરાકમાં સ્વાદ ઉમેરે છે અને સંતુલિત આહારનો ભાગ તરીકે વિટામિન C આપે છે.",
+ where:"Salads, drinks, chutneys, soups and cooked dishes.",
+ whereGu:"સલાડ, પીણાં, ચટણી, સૂપ અને રાંધેલી વાનગીઓમાં.",
+ how:"Wash the lemon, cut it and squeeze its juice into food or drinks.",
+ howGu:"લીંબુ ધોઈને કાપો અને તેનો રસ ખોરાક અથવા પીણામાં ઉમેરો.",
+ traditional:"Traditionally used in refreshing drinks and everyday cooking.",
+ traditionalGu:"ઠંડાં પીણાં અને રોજિંદી રસોઈમાં પરંપરાગત રીતે વપરાય છે."
 },
 {
-id:"garlic",
-en:"Garlic",gu:"લસણ",
-photo:"https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=700",
-about:"A bulb vegetable with a strong flavour.",
-aboutGu:"તીવ્ર સ્વાદ ધરાવતું કંદવાળું શાક.",
-benefit:"Contains antioxidant compounds.",
-benefitGu:"તેમાં એન્ટીઑક્સિડન્ટ તત્વો હોય છે.",
-uses:"Curries, chutneys and soups.",
-usesGu:"શાક, ચટણી અને સૂપમાં.",
-how:"Peel, chop or crush and add to food.",
-howGu:"છોલીને કાપો અથવા વાટીને ભોજનમાં ઉમેરો.",
-traditional:"Used in Indian cooking.",
-traditionalGu:"ભારતીય રસોઈમાં પરંપરાગત ઉપયોગ."
+ id:"garlic",
+ en:"Garlic",
+ gu:"લસણ",
+ emoji:"🧄",
+ image:"https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?w=900",
+ about:"Garlic is a bulb vegetable known for its strong smell and flavour.",
+ aboutGu:"લસણ એક કંદવાળું શાક છે, જે તેની તીવ્ર સુગંધ અને સ્વાદ માટે જાણીતું છે.",
+ benefits:"Garlic adds flavour to food and contains naturally occurring sulphur compounds.",
+ benefitsGu:"લસણ ખોરાકમાં સ્વાદ ઉમેરે છે અને તેમાં કુદરતી સલ્ફર સંયોજનો હોય છે.",
+ where:"Curries, chutneys, soups, vegetables and sauces.",
+ whereGu:"કઢી, ચટણી, સૂપ, શાકભાજી અને સોસમાં.",
+ how:"Peel the cloves, chop or crush them, and use in cooking.",
+ howGu:"લસણની કળીઓ છોલીને સમારી અથવા વાટી રસોઈમાં વાપરો.",
+ traditional:"Commonly used in traditional cooking across many regions.",
+ traditionalGu:"ઘણા પ્રદેશોની પરંપરાગત રસોઈમાં તેનો ઉપયોગ થાય છે."
 },
 {
-id:"mint",
-en:"Mint",gu:"ફુદીનો",
-photo:"https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?w=700",
-about:"A fragrant green herb with a fresh flavour.",
-aboutGu:"તાજો સ્વાદ ધરાવતી સુગંધિત લીલી વનસ્પતિ.",
-benefit:"Adds freshness and flavour to food.",
-benefitGu:"ભોજનમાં તાજગી અને સ્વાદ ઉમેરે છે.",
-uses:"Chutneys, salads and drinks.",
-usesGu:"ચટણી, સલાડ અને પીણાંમાં.",
-how:"Wash the leaves and chop or blend.",
-howGu:"પાંદડાં ધોઈને કાપો અથવા વાટો.",
-traditional:"Used in refreshing summer drinks.",
-traditionalGu:"ઉનાળાનાં તાજગીભર્યાં પીણાંમાં ઉપયોગ."
+ id:"mint",
+ en:"Mint",
+ gu:"ફુદીનો",
+ emoji:"🌿",
+ image:"https://images.unsplash.com/photo-1628557044797-f21a177c37ec?w=900",
+ about:"Mint is a fragrant green herb with a fresh taste and aroma.",
+ aboutGu:"ફુદીનો તાજા સ્વાદ અને સુગંધ ધરાવતી લીલી વનસ્પતિ છે.",
+ benefits:"Mint adds freshness and flavour to food and drinks.",
+ benefitsGu:"ફુદીનો ખોરાક અને પીણાંમાં તાજગી અને સ્વાદ ઉમેરે છે.",
+ where:"Chutneys, salads, drinks, raita and snacks.",
+ whereGu:"ચટણી, સલાડ, પીણાં, રાયતું અને નાસ્તામાં.",
+ how:"Wash fresh mint leaves and chop or blend them into food.",
+ howGu:"ફુદીનાનાં તાજાં પાન ધોઈને સમારી અથવા વાટીને ખોરાકમાં ઉમેરો.",
+ traditional:"Traditionally used in chutneys and refreshing drinks.",
+ traditionalGu:"ચટણી અને તાજગી આપતાં પીણાંમાં પરંપરાગત રીતે વપરાય છે."
 },
 {
-id:"cumin",
-en:"Cumin",gu:"જીરું",
-photo:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=700",
-about:"Small aromatic seeds used as a spice.",
-aboutGu:"મસાલા તરીકે વપરાતાં નાનાં સુગંધિત બીજ.",
-benefit:"Adds flavour and contains plant compounds.",
-benefitGu:"સ્વાદ વધારે છે અને તેમાં વનસ્પતિ ઘટકો હોય છે.",
-uses:"Dal, rice and curries.",
-usesGu:"દાળ, ભાત અને શાકમાં.",
-how:"Add whole or ground cumin during cooking.",
-howGu:"રસોઈમાં આખું અથવા પીસેલું જીરું ઉમેરો.",
-traditional:"Used in Indian tempering.",
-traditionalGu:"ભારતીય વઘારમાં પરંપરાગત ઉપયોગ."
+ id:"cumin",
+ en:"Cumin",
+ gu:"જીરું",
+ emoji:"🌱",
+ image:"https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900",
+ about:"Cumin is a small seed spice with a warm, earthy flavour.",
+ aboutGu:"જીરું ગરમ અને વિશિષ્ટ સ્વાદ ધરાવતો નાનો મસાલો છે.",
+ benefits:"Cumin adds flavour to dishes and is a source of plant compounds and minerals.",
+ benefitsGu:"જીરું વાનગીઓમાં સ્વાદ ઉમેરે છે અને તેમાં વનસ્પતિજન્ય તત્ત્વો તથા ખનિજો હોય છે.",
+ where:"Dal, rice, vegetables, curries and spice mixes.",
+ whereGu:"દાળ, ભાત, શાક, કઢી અને મસાલાના મિશ્રણમાં.",
+ how:"Use whole or powdered cumin in a suitable quantity while cooking.",
+ howGu:"રસોઈમાં યોગ્ય માત્રામાં આખું અથવા પાવડર જીરું વાપરો.",
+ traditional:"Commonly used in Indian tempering and spice mixtures.",
+ traditionalGu:"ભારતીય વઘાર અને મસાલાના મિશ્રણમાં પરંપરાગત રીતે વપરાય છે."
 },
 {
-id:"cinnamon",
-en:"Cinnamon",gu:"તજ",
-photo:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=700",
-about:"An aromatic spice made from tree bark.",
-aboutGu:"વૃક્ષની છાલમાંથી બનતો સુગંધિત મસાલો.",
-benefit:"Contains natural plant compounds.",
-benefitGu:"તેમાં કુદરતી વનસ્પતિ ઘટકો હોય છે.",
-uses:"Tea, desserts and curries.",
-usesGu:"ચા, મીઠાઈ અને શાકમાં.",
-how:"Add a small piece while cooking.",
-howGu:"રસોઈમાં તજનો નાનો ટુકડો ઉમેરો.",
-traditional:"Used in aromatic food preparations.",
-traditionalGu:"સુગંધિત વાનગીઓમાં પરંપરાગત ઉપયોગ."
+ id:"cinnamon",
+ en:"Cinnamon",
+ gu:"તજ",
+ emoji:"🪵",
+ image:"https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=900",
+ about:"Cinnamon is an aromatic spice made from the inner bark of certain trees.",
+ aboutGu:"તજ અમુક વૃક્ષોની અંદરની છાલમાંથી બનતો સુગંધિત મસાલો છે.",
+ benefits:"Cinnamon adds aroma and flavour to sweet and savoury recipes.",
+ benefitsGu:"તજ મીઠી અને તીખી બંને પ્રકારની વાનગીઓમાં સુગંધ અને સ્વાદ ઉમેરે છે.",
+ where:"Tea, desserts, rice dishes and spice blends.",
+ whereGu:"ચા, મીઠાઈ, ભાતની વાનગીઓ અને મસાલાના મિશ્રણમાં.",
+ how:"Use a small culinary quantity as a stick or powder in recipes.",
+ howGu:"વાનગીઓમાં તજનો નાનો ટુકડો અથવા પાવડર ઓછી માત્રામાં વાપરો.",
+ traditional:"Traditionally used in spice blends and warm drinks.",
+ traditionalGu:"મસાલાના મિશ્રણ અને ગરમ પીણાંમાં પરંપરાગત રીતે વપરાય છે."
 },
 {
-id:"ajwain",
-en:"Carom Seeds",gu:"અજમો",
-photo:"https://images.unsplash.com/photo-1599909533730-f9d3b8e2b4b7?w=700",
-about:"Small aromatic seeds used in Indian food.",
-aboutGu:"ભારતીય ભોજનમાં વપરાતાં નાનાં સુગંધિત બીજ.",
-benefit:"Traditionally associated with digestive comfort.",
-benefitGu:"પરંપરાગત રીતે પાચનના આરામ સાથે જોડાયેલો છે.",
-uses:"Parathas, snacks and savoury foods.",
-usesGu:"પરાઠાં, નાસ્તા અને નમકીન વાનગીઓમાં.",
-how:"Add a small amount to dough or food.",
-howGu:"લોટ અથવા ભોજનમાં થોડો અજમો ઉમેરો.",
-traditional:"Used in Indian savoury dishes.",
-traditionalGu:"ભારતીય નમકીન વાનગીઓમાં ઉપયોગ."
+ id:"carom",
+ en:"Carom Seeds",
+ gu:"અજમો",
+ emoji:"🌾",
+ image:"https://images.unsplash.com/photo-1599909533604-8a4c6f1c5c6c?w=900",
+ about:"Carom seeds, commonly called ajwain, are small seeds with a strong aroma.",
+ aboutGu:"અજમો નાનાં બીજ ધરાવતો સુગંધિત મસાલો છે.",
+ benefits:"Ajwain is used to add flavour to foods and contains naturally occurring aromatic oils.",
+ benefitsGu:"અજમો ખોરાકમાં સ્વાદ ઉમેરવા માટે વપરાય છે અને તેમાં કુદરતી સુગંધિત તેલ હોય છે.",
+ where:"Parathas, snacks, savoury dishes and spice mixtures.",
+ whereGu:"પરાઠાં, નાસ્તા, તીખી વાનગીઓ અને મસાલાના મિશ્રણમાં.",
+ how:"Add a small amount to dough or food while preparing a recipe.",
+ howGu:"વાનગી બનાવતી વખતે લોટ અથવા ખોરાકમાં થોડો અજમો ઉમેરો.",
+ traditional:"Traditionally used in Indian savoury cooking.",
+ traditionalGu:"ભારતીય તીખી વાનગીઓમાં પરંપરાગત રીતે વપરાય છે."
 },
 {
-id:"cloves",
-en:"Cloves",gu:"લવિંગ",
-photo:"https://images.unsplash.com/photo-1615485500834-bc10199bc727?w=700",
-about:"Dried flower buds with a strong aroma.",
-aboutGu:"તીવ્ર સુગંધ ધરાવતી સૂકવેલી ફૂલની કળીઓ.",
-benefit:"Contains natural aromatic compounds.",
-benefitGu:"તેમાં કુદરતી સુગંધિત ઘટકો હોય છે.",
-uses:"Tea, rice and spice mixtures.",
-usesGu:"ચા, ભાત અને મસાલામાં.",
-how:"Add one or a few cloves while cooking.",
-howGu:"રસોઈમાં એક કે થોડાં લવિંગ ઉમેરો.",
-traditional:"Used in traditional spice mixtures.",
-traditionalGu:"પરંપરાગત મસાલાના મિશ્રણમાં ઉપયોગ."
+ id:"cloves",
+ en:"Cloves",
+ gu:"લવિંગ",
+ emoji:"🌸",
+ image:"https://images.unsplash.com/photo-1615485500834-bc10199bc727?w=900",
+ about:"Cloves are dried flower buds with a strong aroma and warm flavour.",
+ aboutGu:"લવિંગ સૂકવેલી ફૂલની કળીઓ છે, જેમાં તીવ્ર સુગંધ અને ગરમ સ્વાદ હોય છે.",
+ benefits:"Cloves add aroma and flavour to food and contain naturally occurring plant compounds.",
+ benefitsGu:"લવિંગ ખોરાકમાં સુગંધ અને સ્વાદ ઉમેરે છે અને તેમાં કુદરતી વનસ્પતિજન્ય તત્ત્વો હોય છે.",
+ where:"Tea, rice dishes, curries, desserts and spice mixtures.",
+ whereGu:"ચા, ભાતની વાનગીઓ, કઢી, મીઠાઈ અને મસાલાના મિશ્રણમાં.",
+ how:"Use one or a few cloves in cooking according to the recipe.",
+ howGu:"વાનગી પ્રમાણે એક કે થોડાં લવિંગ રસોઈમાં વાપરો.",
+ traditional:"Traditionally used in Indian spice blends and warm drinks.",
+ traditionalGu:"ભારતીય મસાલાના મિશ્રણ અને ગરમ પીણાંમાં પરંપરાગત રીતે વપરાય છે."
 }
 ];
+</script>
 
-let language = "en";
+<script>
+let currentLanguage = "en";
 let currentView = "home";
-let selected = null;
-let favourites = [];
 
-try {
-  const saved = JSON.parse(
-    localStorage.getItem("medic-favourites") || "[]"
+let favourites = JSON.parse(
+  localStorage.getItem("medicFavourites") || "[]"
+);
+
+const translations = {
+ en:{
+  home:"Home",
+  favourites:"♡ Favourites",
+  about:"About MEDIC",
+  library:"Ingredient Library",
+  favTitle:"Your Favourites",
+  search:"Search ingredients...",
+  noResults:"No ingredients found.",
+  noFav:"You have not saved any favourites yet.",
+  back:"← Back",
+  aboutTitle:"About MEDIC",
+  sections:[
+   "About",
+   "Helpful Qualities",
+   "Where It Is Used",
+   "How To Use",
+   "Traditional Uses"
+  ],
+  safety:"Important safety information"
+ },
+ gu:{
+  home:"હોમ",
+  favourites:"♡ મનપસંદ",
+  about:"MEDIC વિશે",
+  library:"રસોડાની સામગ્રી",
+  favTitle:"તમારી મનપસંદ સામગ્રી",
+  search:"સામગ્રી શોધો...",
+  noResults:"કોઈ સામગ્રી મળી નથી.",
+  noFav:"તમે હજુ કોઈ સામગ્રી મનપસંદમાં સાચવી નથી.",
+  back:"← પાછા જાઓ",
+  aboutTitle:"MEDIC વિશે",
+  sections:[
+   "પરિચય",
+   "ઉપયોગી ગુણધર્મો",
+   "ક્યાં વપરાય છે",
+   "કેવી રીતે વાપરવું",
+   "પરંપરાગત ઉપયોગો"
+  ],
+  safety:"મહત્વપૂર્ણ સલામતી માહિતી"
+ }
+};
+
+function t(key) {
+ return translations[currentLanguage][key];
+}
+
+function getName(item) {
+ return currentLanguage==="gu"
+  ? item.gu
+  : item.en;
+}
+
+function getText(item,key) {
+ const guKey=key+"Gu";
+
+ return currentLanguage==="gu"
+  ? (item[guKey] || item[key])
+  : item[key];
+}
+
+function changeLanguage() {
+ currentLanguage =
+  document.getElementById("language").value;
+
+ document.getElementById("homeNav").textContent=t("home");
+
+ document.getElementById("favouritesNav").textContent=
+  t("favourites");
+
+ document.getElementById("aboutNav").textContent=t("about");
+
+ document.getElementById("libraryTitle").textContent=
+  t("library");
+
+ document.getElementById("favouriteTitle").textContent=
+  t("favTitle");
+
+ document.getElementById("searchInput").placeholder=
+  t("search");
+
+ document.getElementById("heroTitle").innerHTML =
+  currentLanguage==="gu"
+   ? "તમારા <span>રસોડાની શક્તિ</span> જાણો"
+   : "Discover the <span>Power of Your Kitchen</span>";
+
+ document.getElementById("heroText").textContent =
+  currentLanguage==="gu"
+   ? "રસોડાની સામગ્રી, તેના પરંપરાગત ઉપયોગો અને આરોગ્ય સંબંધિત સરળ માહિતી જાણો."
+   : "Explore everyday kitchen ingredients, their traditional uses, helpful qualities and basic health information.";
+
+ document.getElementById("aboutDescription").textContent=
+  t("aboutDescription") || (
+   currentLanguage==="gu"
+    ? "MEDIC એ આરોગ્ય જાગૃતિ માટેની શૈક્ષણિક વેબસાઇટ છે. તેમાં રસોડાની રોજિંદી સામગ્રી, તેના પરંપરાગત ઉપયોગો અને પ્રાથમિક સારવાર વિશે સરળ માહિતી આપવામાં આવે છે."
+    : "MEDIC is an educational health-awareness website that explores everyday kitchen ingredients, their traditional uses and basic first-aid knowledge."
   );
-  if (Array.isArray(saved)) favourites = saved;
-} catch(e) {
-  favourites = [];
+
+ if(currentView==="detail") {
+  const id=document.getElementById("detailPage").dataset.id;
+  openIngredient(id);
+ }
+ else if(currentView==="favourites") {
+  renderFavourites();
+ }
+ else if(currentView==="about") {
+  showAbout();
+ }
+ else {
+  renderIngredients();
+ }
 }
 
-const $ = id => document.getElementById(id);
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, ch => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  }[ch]));
+function isFavourite(id) {
+ return favourites.includes(id);
 }
 
-function text(item,key) {
-  if(language === "gu" && item[key+"Gu"]) {
-    return item[key+"Gu"];
+function saveFavourites() {
+ localStorage.setItem(
+  "medicFavourites",
+  JSON.stringify(favourites)
+ );
+}
+
+function toggleFavourite(id,event) {
+ if(event) event.stopPropagation();
+
+ if(isFavourite(id)) {
+  favourites=favourites.filter(x=>x!==id);
+ }
+ else {
+  favourites.push(id);
+ }
+
+ saveFavourites();
+
+ if(currentView==="favourites") {
+  renderFavourites();
+ }
+ else if(currentView==="detail") {
+  const current=
+   document.getElementById("detailPage").dataset.id;
+
+  if(current===id) {
+   openIngredient(id);
   }
-  return item[key];
+  else {
+   renderIngredients();
+  }
+ }
+ else {
+  renderIngredients();
+ }
 }
 
-function words() {
-  return language === "gu" ? {
-    view:"વિગતો જુઓ",
-    save:"♡ સેવ",
-    remove:"♥ સેવ કરેલ",
-    back:"← પાછા જાઓ",
-    empty:"કોઈ ઘટક મળ્યો નથી.",
-    noFav:"હજુ કોઈ મનપસંદ ઘટક સેવ કર્યો નથી.",
-    favourites:"મનપસંદ ઘટકો",
-    aboutTitle:"MEDIC વિશે",
-    aboutText:"MEDIC એ રસોડાના ઘટકો, તેમના પરંપરાગત ઉપયોગો અને પ્રાથમિક સારવાર વિશે શૈક્ષણિક માહિતી આપતી વેબસાઇટ છે.",
-    mission:"અમારું મિશન",
-    missionText:"સરળ અને ઉપયોગી આરોગ્ય જાગૃતિ ફેલાવવી.",
-    explore:"તમે અહીં શું શીખી શકો છો?",
-    exploreText:"ઘટકોની માહિતી, ગુણધર્મો અને રસોઈમાં ઉપયોગ કરવાની રીત.",
-    creator:"નિર્માતા",
-    developers:"વિકાસકર્તાઓ",
-    note:"મહત્વપૂર્ણ નોંધ",
-    noteText:"આ વેબસાઇટ શૈક્ષણિક માહિતી માટે છે. બીમારી કે ઇજા માટે યોગ્ય તબીબી મદદ લો.",
-    aboutIngredient:"ઘટક વિશે",
-    benefit:"ઉપયોગી ગુણધર્મો",
-    uses:"ક્યાં વપરાય છે?",
-    how:"કેવી રીતે વાપરવું?",
-    traditional:"પરંપરાગત ઉપયોગ"
-  } : {
-    view:"View details",
-    save:"♡ Save",
-    remove:"♥ Saved",
-    back:"← Back",
-    empty:"No ingredients found.",
-    noFav:"You have not saved any favourites yet.",
-    favourites:"Favourite Ingredients",
-    aboutTitle:"About MEDIC",
-    aboutText:"MEDIC is an educational website about everyday kitchen ingredients, their traditional uses and basic first-aid awareness.",
-    mission:"Our Mission",
-    missionText:"To spread simple and useful health awareness.",
-    explore:"What can you explore?",
-    exploreText:"Ingredient information, useful qualities and cooking methods.",
-    creator:"Creator",
-    developers:"Developers",
-    note:"Important Note",
-    noteText:"This website is for educational purposes. Seek appropriate medical help for illness or injury.",
-    aboutIngredient:"About the ingredient",
-    benefit:"Useful qualities",
-    uses:"Where is it used?",
-    how:"How to use",
-    traditional:"Traditional uses"
-  };
-}
+function makeCard(item) {
+ const card=document.createElement("article");
+ card.className="card";
 
-function showView(view) {
-  currentView = view;
+ card.onclick=()=>openIngredient(item.id);
 
-  ["homeView","detailView","favouritesView","aboutView"]
-    .forEach(id => $(id).classList.add("hidden"));
+ const img=document.createElement("img");
+ img.src=item.image;
+ img.alt=getName(item);
+ img.loading="lazy";
 
-  $(view+"View").classList.remove("hidden");
-  window.scrollTo(0,0);
+ img.onerror=()=>{
+  img.src=
+   "https://placehold.co/600x400/151515/36d6a0?text=MEDIC";
+ };
+
+ const content=document.createElement("div");
+ content.className="card-content";
+
+ const title=document.createElement("h3");
+ title.textContent=getName(item);
+
+ const description=document.createElement("p");
+ description.textContent=getText(item,"about");
+
+ const bottom=document.createElement("div");
+ bottom.className="card-bottom";
+
+ const tag=document.createElement("span");
+ tag.className="tag";
+
+ tag.textContent=
+  currentLanguage==="gu"
+   ? "સામગ્રી"
+   : "Ingredient";
+
+ const fav=document.createElement("button");
+ fav.className="fav";
+
+ fav.textContent=
+  isFavourite(item.id) ? "♥" : "♡";
+
+ fav.title="Add to favourites";
+
+ fav.onclick=(e)=>{
+  toggleFavourite(item.id,e);
+ };
+
+ bottom.append(tag,fav);
+
+ content.append(title,description,bottom);
+
+ card.append(img,content);
+
+ return card;
 }
 
 function renderIngredients() {
-  const query = $("searchInput").value.trim().toLowerCase();
-  const w = words();
+ const grid=
+  document.getElementById("ingredientGrid");
 
-  const filtered = ingredients.filter(item =>
-    [
-      item.en,
-      item.gu,
-      item.about,
-      item.aboutGu
-    ].some(value => value.toLowerCase().includes(query))
-  );
+ grid.innerHTML="";
 
-  $("ingredientGrid").innerHTML = filtered.length
-    ? filtered.map(item => `
-      <article class="ingredient">
-        <img
-          src="${escapeHTML(item.photo)}"
-          alt="${escapeHTML(item.en)}"
-          loading="lazy"
-          onerror="this.onerror=null;this.src='https://placehold.co/600x400/222/fff?text=MEDIC'">
+ const query=
+  document.getElementById("searchInput")
+   .value.toLowerCase().trim();
 
-        <div class="cardbody">
-          <h3>${escapeHTML(text(item,"en"))}</h3>
+ const filtered=ingredients.filter(item=>
+  item.en.toLowerCase().includes(query) ||
+  item.gu.includes(query) ||
+  item.about.toLowerCase().includes(query)
+ );
 
-          <p>${escapeHTML(text(item,"about"))}</p>
+ if(!filtered.length) {
+  grid.innerHTML=
+   '<p class="empty">'+t("noResults")+'</p>';
+  return;
+ }
 
-          <div class="cardactions">
-            <button onclick="showDetail('${item.id}')">
-              ${w.view}
-            </button>
+ filtered.forEach(item=>{
+  grid.appendChild(makeCard(item));
+ });
+}
 
-            <button onclick="toggleFavourite('${item.id}')">
-              ${favourites.includes(item.id) ? w.remove : w.save}
-            </button>
-          </div>
+function renderFavourites() {
+ currentView="favourites";
+
+ hideAll();
+
+ document.getElementById("favouritesPage")
+  .classList.remove("hidden");
+
+ const grid=
+  document.getElementById("favouriteGrid");
+
+ grid.innerHTML="";
+
+ const selected=ingredients.filter(item=>
+  isFavourite(item.id)
+ );
+
+ if(!selected.length) {
+  grid.innerHTML=
+   '<p class="empty">'+t("noFav")+'</p>';
+  return;
+ }
+
+ selected.forEach(item=>{
+  grid.appendChild(makeCard(item));
+ });
+}
+</script>
+
+<script>
+function openIngredient(id) {
+  const item = ingredients.find(x => x.id === id);
+  if (!item) return;
+
+  currentView = "detail";
+  hideAll();
+
+  const gu = currentLanguage === "gu";
+  const name = gu ? item.nameGu : item.name;
+  const about = gu ? item.aboutGu : item.about;
+  const benefits = gu ? item.benefitsGu : item.benefits;
+  const uses = gu ? item.usesGu : item.uses;
+  const how = gu ? item.howGu : item.how;
+  const traditional = gu ? item.traditionalGu : item.traditional;
+
+  document.getElementById("detail").innerHTML = `
+    <button class="back-btn" onclick="showHome()">
+      ← ${gu ? "પાછા જાઓ" : "Back"}
+    </button>
+
+    <div class="detail-card">
+      <img class="detail-image"
+        src="${item.image}"
+        alt="${name}"
+        onerror="this.style.display='none'">
+
+      <h1>${name}</h1>
+
+      <h2>${gu ? "વિશે" : "About"}</h2>
+      <p>${about}</p>
+
+      <h2>${gu ? "ઉપયોગી ગુણધર્મો" : "Helpful qualities"}</h2>
+      <p>${benefits}</p>
+
+      <h2>${gu ? "ક્યાં ઉપયોગ થાય છે?" : "Where is it used?"}</h2>
+      <p>${uses}</p>
+
+      <h2>${gu ? "કેવી રીતે ઉપયોગ કરવો?" : "How to use"}</h2>
+      <p>${how}</p>
+
+      <h2>${gu ? "પરંપરાગત ઉપયોગો" : "Traditional uses"}</h2>
+      <p>${traditional}</p>
+
+      ${item.safety ? `
+        <div class="notice">
+          <strong>${gu ? "મહત્વપૂર્ણ સલામતી નોંધ" : "Important safety note"}</strong>
+          <p>${gu && item.id === "honey"
+            ? "એક વર્ષથી નાનાં બાળકોને મધ ક્યારેય આપશો નહીં."
+            : item.safety}</p>
         </div>
-      </article>
-    `).join("")
-    : `<div class="empty">${w.empty}</div>`;
+      ` : ""}
+
+      <button class="fav-btn"
+        onclick="toggleFavourite('${item.id}'); openIngredient('${item.id}')">
+        ${isFavourite(item.id)
+          ? (gu ? "★ મનપસંદમાંથી દૂર કરો" : "★ Remove favourite")
+          : (gu ? "☆ મનપસંદમાં ઉમેરો" : "☆ Add to favourites")}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("detail").style.display = "block";
+  window.scrollTo(0, 0);
+}
+
+function hideAll() {
+  ["home", "detail", "favourites", "about"].forEach(id => {
+    const section = document.getElementById(id);
+    if (section) section.style.display = "none";
+  });
 }
 
 function showHome() {
-  showView("home");
+  currentView = "home";
+  hideAll();
+  document.getElementById("home").style.display = "block";
   renderIngredients();
-}
-
-function showDetail(id) {
-  const item = ingredients.find(x => x.id === id);
-  if(!item) return;
-
-  selected = id;
-  const w = words();
-
-  $("detailView").innerHTML = `
-    <button class="back" onclick="showHome()">
-      ${w.back}
-    </button>
-
-    <article class="detail">
-      <img
-        src="${escapeHTML(item.photo)}"
-        alt="${escapeHTML(item.en)}"
-        onerror="this.onerror=null;this.src='https://placehold.co/600x400/222/fff?text=MEDIC'">
-
-      <h2>${escapeHTML(text(item,"en"))}</h2>
-
-      <h3>${w.aboutIngredient}</h3>
-      <p>${escapeHTML(text(item,"about"))}</p>
-
-      <h3>${w.benefit}</h3>
-      <p>${escapeHTML(text(item,"benefit"))}</p>
-
-      <h3>${w.uses}</h3>
-      <p>${escapeHTML(text(item,"uses"))}</p>
-
-      <h3>${w.how}</h3>
-      <p>${escapeHTML(text(item,"how"))}</p>
-
-      <h3>${w.traditional}</h3>
-      <p>${escapeHTML(text(item,"traditional"))}</p>
-
-      <button onclick="toggleFavourite('${item.id}')">
-        ${favourites.includes(item.id) ? w.remove : w.save}
-      </button>
-    </article>
-  `;
-
-  showView("detail");
-}
-
-function toggleFavourite(id) {
-  if(favourites.includes(id)) {
-    favourites = favourites.filter(x => x !== id);
-  } else {
-    favourites.push(id);
-  }
-
-  try {
-    localStorage.setItem(
-      "medic-favourites",
-      JSON.stringify(favourites)
-    );
-  } catch(e) {}
-
-  if(currentView === "detail") {
-    showDetail(selected);
-  } else if(currentView === "favourites") {
-    showFavourites();
-  } else {
-    renderIngredients();
-  }
-}
-
-function showFavourites() {
-  const w = words();
-
-  const saved = ingredients.filter(item =>
-    favourites.includes(item.id)
-  );
-
-  $("favouritesView").innerHTML = `
-    <button class="back" onclick="showHome()">
-      ${w.back}
-    </button>
-
-    <h2>${w.favourites}</h2>
-
-    ${
-      saved.length
-      ? `<div class="grid">
-          ${saved.map(item => `
-            <article class="ingredient">
-              <img
-                src="${escapeHTML(item.photo)}"
-                alt="${escapeHTML(item.en)}"
-                onerror="this.onerror=null;this.src='https://placehold.co/600x400/222/fff?text=MEDIC'">
-
-              <div class="cardbody">
-                <h3>${escapeHTML(text(item,"en"))}</h3>
-
-                <p>${escapeHTML(text(item,"about"))}</p>
-
-                <div class="cardactions">
-                  <button onclick="showDetail('${item.id}')">
-                    ${w.view}
-                  </button>
-
-                  <button onclick="toggleFavourite('${item.id}')">
-                    ${w.remove}
-                  </button>
-                </div>
-              </div>
-            </article>
-          `).join("")}
-        </div>`
-      : `<p class="empty">${w.noFav}</p>`
-    }
-  `;
-
-  showView("favourites");
+  window.scrollTo(0, 0);
 }
 
 function showAbout() {
-  const w = words();
+  currentView = "about";
+  hideAll();
+  document.getElementById("about").style.display = "block";
 
-  $("aboutView").innerHTML = `
-    <button class="back" onclick="showHome()">
-      ${w.back}
+  const gu = currentLanguage === "gu";
+  document.getElementById("about").innerHTML = `
+    <button class="back-btn" onclick="showHome()">
+      ← ${gu ? "પાછા જાઓ" : "Back"}
     </button>
 
-    <div class="about">
+    <div class="about-card">
+      <img src="logo.png" alt="MEDIC Logo"
+        class="about-logo"
+        onerror="this.style.display='none'">
 
-      <img src="logo.png"
-        alt="MEDIC logo"
-        onerror="this.onerror=null;this.src='https://placehold.co/700x250/222/fff?text=MEDIC'">
+      <h1>MEDIC</h1>
+      <h3>${gu
+        ? "રસોડાનું જ્ઞાન, સ્વસ્થ જીવનની પસંદગીઓ."
+        : "Kitchen Knowledge, Healthier Choices."}</h3>
 
-      <h2>${w.aboutTitle}</h2>
-      <p>${w.aboutText}</p>
+      <h2>${gu ? "અમારા વિશે" : "About MEDIC"}</h2>
+      <p>${gu
+        ? "MEDIC એક શૈક્ષણિક વેબસાઇટ છે જે રસોડામાં મળતી સામાન્ય સામગ્રી વિશે સરળ ભાષામાં માહિતી આપે છે. અહીં તેમના પરંપરાગત ઉપયોગો અને આરોગ્ય સંબંધિત માહિતી જાણી શકાય છે."
+        : "MEDIC is an educational website that shares easy-to-understand information about common kitchen ingredients, their traditional uses and health-related knowledge."}</p>
 
-      <h3>${w.mission}</h3>
-      <p>${w.missionText}</p>
+      <h2>${gu ? "અમારું ધ્યેય" : "Our Mission"}</h2>
+      <p>${gu
+        ? "રસોડાની સામાન્ય સામગ્રી વિશે વિશ્વસનીય અને સરળ માહિતી લોકો સુધી પહોંચાડવી."
+        : "Our mission is to make useful and easy-to-understand kitchen ingredient information accessible to everyone."}</p>
 
-      <h3>${w.explore}</h3>
-      <p>${w.exploreText}</p>
+      <h2>${gu ? "અહીં શું શીખી શકો?" : "What You Can Explore"}</h2>
+      <ul>
+        <li>${gu ? "રસોડાની 10 સામગ્રી વિશે માહિતી" : "Information about 10 kitchen ingredients"}</li>
+        <li>${gu ? "તેમના ઉપયોગી ગુણધર્મો" : "Their helpful qualities"}</li>
+        <li>${gu ? "પરંપરાગત ઉપયોગો" : "Traditional uses"}</li>
+        <li>${gu ? "સામાન્ય ઉપયોગ કરવાની રીતો" : "Common ways of using them"}</li>
+        <li>${gu ? "ગુજરાતી અને અંગ્રેજી ભાષા" : "Gujarati and English language support"}</li>
+      </ul>
 
-      <h3>${w.creator}</h3>
+      <h2>${gu ? "નિર્માતા" : "Creator"}</h2>
       <p><strong>KRISHAV TRIPATHI</strong></p>
 
-      <h3>${w.developers}</h3>
+      <h2>${gu ? "વિકાસકર્તાઓ" : "Developers"}</h2>
       <ul>
         <li>VEDANT VYAS</li>
         <li>ADITYA DAVE</li>
         <li>DEVAM PATEL</li>
         <li>BHAVYA PATEL</li>
-        <li>HET</li>
+        <li>HET DUDHATRA</li>
+        <li>VRAJ DESAI</li>
       </ul>
 
-      <h3>${w.note}</h3>
-      <p>${w.noteText}</p>
+      <p class="copyright">
+        © 2026 MEDIC. All rights reserved.
+      </p>
 
+      <div class="notice">
+        <strong>${gu ? "મેડિકલ ડિસ્ક્લેમર" : "Medical Disclaimer"}</strong>
+        <p>${gu
+          ? "આ વેબસાઇટ માત્ર શૈક્ષણિક માહિતી માટે છે. અહીં આપેલી માહિતી ડૉક્ટરની સલાહ, નિદાન અથવા સારવારનો વિકલ્પ નથી. કોઈ તકલીફ હોય તો યોગ્ય તબીબી સલાહ લો."
+          : "This website is for educational purposes only. Its information is not a substitute for professional medical advice, diagnosis or treatment. Seek appropriate medical care for health concerns."}</p>
+      </div>
     </div>
   `;
 
-  showView("about");
-}
-
-function toggleLanguage() {
-  language = language === "en" ? "gu" : "en";
-
-  document.documentElement.lang = language;
-
-  const w = words();
-
-  $("languageBtn").textContent =
-    language === "en" ? "ગુજરાતી" : "English";
-
-  $("searchInput").placeholder =
-    language === "en"
-    ? "Search ingredients..."
-    : "ઘટકો શોધો...";
-
-  $("heroTitle").textContent =
-    language === "en"
-    ? "Kitchen Knowledge, Healthier Choices."
-    : "રસોડાનું જ્ઞાન, સ્વસ્થ જીવન.";
-
-  $("heroDescription").textContent =
-    language === "en"
-    ? "Explore everyday kitchen ingredients and their traditional uses."
-    : "રોજિંદા રસોડાના ઘટકો અને તેમના પરંપરાગત ઉપયોગ વિશે જાણો.";
-
-  if(currentView === "home") {
-    renderIngredients();
-  } else if(currentView === "detail") {
-    showDetail(selected);
-  } else if(currentView === "favourites") {
-    showFavourites();
-  } else if(currentView === "about") {
-    showAbout();
-  }
+  window.scrollTo(0, 0);
 }
 
 function toggleTheme() {
-  document.body.classList.toggle("light");
+  document.body.classList.toggle("light-mode");
 
-  const isLight =
-    document.body.classList.contains("light");
+  const light = document.body.classList.contains("light-mode");
+  localStorage.setItem("medicTheme", light ? "light" : "dark");
 
-  $("themeBtn").textContent =
-    isLight ? "☾ Dark" : "☀ Light";
-
-  try {
-    localStorage.setItem(
-      "medic-theme",
-      isLight ? "light" : "dark"
-    );
-  } catch(e) {}
+  const button = document.getElementById("themeBtn");
+  if (button) button.textContent = light ? "🌙" : "☀️";
 }
 
-// Restore saved theme
-try {
-  if(localStorage.getItem("medic-theme") === "light") {
-    document.body.classList.add("light");
-    $("themeBtn").textContent = "☾ Dark";
+function loadTheme() {
+  const saved = localStorage.getItem("medicTheme");
+
+  if (saved === "light") {
+    document.body.classList.add("light-mode");
   }
-} catch(e) {}
 
-// Start website
-$("searchInput").placeholder = words().search;
-
-renderIngredients();
-
+  const button = document.getElementById("themeBtn");
+  if (button) {
+    button.textContent =
+      document.body.classList.contains("light-mode") ? "🌙" : "☀️";
+  }
+}
 </script>
+
+<script>
+loadTheme();
+renderIngredients();
+</script>
+
 </body>
 </html>
